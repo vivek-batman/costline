@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Costline">
 <title>Costline — Every rupee, every project</title>
 <meta name="description" content="Costline — Every rupee, every project. Project-wise expense tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314160F'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23C8F031' font-family='Arial' font-weight='bold'>₹</text></svg>">
 <style>
 /* Plus Jakarta Sans, SIL Open Font License 1.1 (github.com/tokotype/PlusJakartaSans). Icons: Lucide, ISC licence. */
@@ -544,6 +546,22 @@ function projCard(p, span) {
     <div class="prog"><i class="${lv}" style="width:${b ? Math.min(100, s / b * 100) : 0}%"></i></div></a>`;
 }
 
+/* ---------------- install as an app (phone and PC) ---------------- */
+let installEvt = null;
+const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function installCard() {
+  if (isApp()) return '';
+  const how = installEvt ? 'Opens in its own window and works offline.'
+    : isIOS ? 'In Safari, tap Share, then Add to Home Screen. The installed app starts empty: export a backup here first, then restore it there.'
+    : /Android/.test(navigator.userAgent) ? 'In Chrome, open the ⋮ menu and choose Add to Home screen, then Install.'
+    : 'In Chrome or Edge, use the install icon in the address bar. If Costline is already installed, open it from your apps.';
+  return `<section class="card"><div class="head"><h2>Install Costline</h2></div><p class="label muted"${installEvt ? ' style="margin-bottom:14px"' : ''}>${how}</p>${installEvt ? `<button class="btn primary" data-act="install">${ic('download')}Install app</button>` : ''}</section>`;
+}
+const refreshInstall = () => { if (route().s === 'settings' && !dlg.open) render(); };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshInstall(); });
+addEventListener('appinstalled', () => { installEvt = null; refreshInstall(); toast('Costline installed'); });
+
 /* ---------------- screens ---------------- */
 const tools = () => `${FIREBASE_CONFIG ? `<button class="ibtn" style="width:auto;padding:0 12px;font-size:12px" data-act="auth" id="sync">${esc(cloud.txt)}</button>` : ''}<button class="ibtn only-m" data-act="menu" aria-label="Projects, settings and more">${ic('circle-user')}</button>`;
 function kpiIncome(inc, prev, out) {
@@ -657,7 +675,7 @@ const screens = {
   },
 
   settings() {
-    return `<div class="grid">
+    return `<div class="grid">${installCard()}
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Accounts</h2><button class="link" data-act="account">${ic('plus')}Add</button></div>${state.accounts.map(a => `<button class="line" data-act="account" data-id="${esc(a.id)}"><span class="ico">${ic((ACC_TYPES[a.type] || ACC_TYPES.bank)[1])}</span><span class="mid"><b class="trunc" style="display:block;font-weight:600">${esc(a.name)}</b><span class="cap muted">${(ACC_TYPES[a.type] || ACC_TYPES.bank)[0]}${a.last4 ? ' ending ' + esc(a.last4) : ''}</span></span><b class="num">${fmt(accBal(a))}</b>${ic('chevron-right')}</button>`).join('')}</section>
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Theme</h2></div><div class="themes">${THEMES.map(t => `<button class="theme" data-act="theme" data-id="${t.id}" aria-pressed="${t.id === curTheme()}"><span class="sample" style="background:${t.bg}">${t.sw.map((c, i) => `<i style="background:${c};height:${[100, 60, 80][i]}%"></i>`).join('')}</span><span class="label">${t.name}</span></button>`).join('')}</div></section>
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Backup and data</h2></div>
@@ -853,6 +871,7 @@ const acts = {
   archive: id => { const p = proj(id); p.archived = !p.archived; p.updatedAt = Date.now(); save(); toast(p.archived ? 'Project archived' : 'Project restored'); },
   delproject: id => { const p = proj(id), l = state.expenses.filter(e => e.projectId === id); ask('Delete project?', `“${p.name}” and its ${l.length} transaction${l.length === 1 ? '' : 's'} will be deleted. This cannot be undone.`, 'Delete project', () => { state.deleted.push(id, ...l.map(e => e.id)); state.projects = state.projects.filter(x => x.id !== id); state.expenses = state.expenses.filter(e => e.projectId !== id); if (filter.project === id) filter.project = ''; if (report.project === id) report.project = ''; swap('#/projects'); save(); toast('Project deleted'); }); },
   theme: id => { applyTheme(id); render(); },
+  install: async () => { const e = installEvt; if (!e) return; installEvt = null; await e.prompt(); await e.userChoice; refreshInstall(); },
   csv: () => exportCSV(state.expenses, 'all'), 'csv-project': id => exportCSV(state.expenses.filter(e => e.projectId === id), proj(id).name),
   'csv-report': () => exportCSV(inRange(state.expenses, range(report.period)).filter(e => !report.project || e.projectId === report.project), 'report-' + report.period), print: () => window.print(),
   export: () => download(`expense-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json'), import: () => $('#fileIn').click(), auth: () => cloud.toggle(),
@@ -944,6 +963,9 @@ addEventListener('storage', e => { if (e.key === KEY) { state = load(); render()
 applyTheme(ls.get(THEME_KEY) || '', false);
 render();
 cloud.init();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(console.error);
+/* ask the browser not to clear saved expenses when storage runs low */
+if (isApp()) navigator.storage?.persist?.().catch(() => {});
 
 </script>
 </body>

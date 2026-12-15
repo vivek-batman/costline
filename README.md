@@ -1,7 +1,7 @@
 # Costline
 *Every rupee, every project.*
 
-A single-file web app (`index.html`) that tracks expenses by project. It works on phone, tablet and desktop and runs on GitHub Pages.
+A web app that tracks expenses by project. It works on phone, tablet and desktop and runs on GitHub Pages.
 
 ## Features
 - **Home**: balance, this month's income and spend, alerts, projects, 12-month chart, savings goals
@@ -11,17 +11,27 @@ A single-file web app (`index.html`) that tracks expenses by project. It works o
 - **Reports**: spend by category, by period and project, with CSV and PDF export
 - **Projects**: budget, client/site, dates, notes, timeline, archive
 - **Settings**: eight themes, accounts with opening balances, backup and restore
-- Works on phone, tablet and desktop. Can be added to the home screen
+- Works on phone, tablet and desktop. Installs as an app and works offline
 - Data is saved in the browser (localStorage). Optional Firebase sync works across devices
 
 Expenses recorded in the first version still work. Cash payments count against the Cash account and all others against Bank account, until you edit them.
 
 ## 1. Publish on GitHub Pages
 1. Go to github.com → **New repository**, name it `costline`, and make it **Public**.
-2. **Add file → Upload files**: upload `index.html` and `README.md`, then **Commit**.
+2. **Add file → Upload files**: upload `index.html`, `manifest.webmanifest`, `sw.js`, `README.md` and the `icons` folder, then **Commit**.
 3. **Settings → Pages**: choose **Deploy from a branch**, set branch `main` and folder `/ (root)`, then **Save**.
 4. After 1–2 minutes the app is live at `https://<username>.github.io/costline/`.
-5. Phone or tablet: open the URL, then choose **Share / ⋮ → Add to Home Screen**.
+
+### Install as an app
+Open the live URL, then:
+
+| Device | Steps |
+|---|---|
+| Windows / Mac (Chrome or Edge) | **Settings → Install app**, or the install icon in the address bar |
+| Android (Chrome) | **Settings → Install app**, or **⋮ → Add to Home screen → Install** |
+| iPhone / iPad (Safari) | **Share → Add to Home Screen**. The installed app starts empty, so export a backup in Safari first and restore it in the app |
+
+After the first visit the app also opens offline. Updates pushed to `main` show the next time it is opened online.
 
 Without step 2 below, each device keeps its own data. Use **Settings → Export backup** regularly.
 
