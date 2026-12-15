@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Costline">
+<title>Costline — Every rupee, every project</title>
+<meta name="description" content="Costline — Every rupee, every project. Project-wise expense tracker.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>₹</text></svg>">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --accent:#4f46e5;--accent-2:#6366f1;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.06);--r:14px;
+}
+[data-theme=dark]{
+  --bg:#0b1120;--card:#131c2e;--text:#e2e8f0;--muted:#94a3b8;--line:#22304a;
+  --accent:#818cf8;--accent-2:#6366f1;--shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),#22d3ee);display:grid;place-items:center;color:#fff;font-weight:700}
+.title{font-weight:700;font-size:17px;flex:1;min-width:0;line-height:1.2}
+.title>span,.tagline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagline{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card)}
+.icon-btn svg{width:20px;height:20px}
+.sync{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);white-space:nowrap}
+.sync.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.menu{position:absolute;right:16px;top:calc(58px + env(safe-area-inset-top));background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:220px;padding:6px;display:none;z-index:30}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px}
+.menu button:hover{background:var(--bg)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);min-width:0}
+.stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-size:20px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolbar{display:flex;gap:10px;align-items:center;margin:8px 0 12px;flex-wrap:wrap}
+.toolbar h2{font-size:16px;flex:1}
+.search{flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c,var(--accent));transition:transform .12s}
+.pcard:active{transform:scale(.99)}
+.pcard h3{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.row b{color:var(--text)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.prog i.warn{background:var(--warn)}.prog i.bad{background:var(--bad)}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:48px 16px;background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;height:56px;padding:0 22px;border-radius:16px;background:var(--accent-2);color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(79,70,229,.4);display:flex;align-items:center;gap:8px}
+.fab svg{width:22px;height:22px}
+.phead{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:16px 0;box-shadow:var(--shadow);border-top:4px solid var(--c,var(--accent))}
+.phead h2{font-size:20px;word-break:break-word}
+.phead .meta{color:var(--muted);font-size:13px;margin:2px 0 12px}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.panel h3{font-size:14px;margin-bottom:10px}
+.cat{margin-bottom:10px;font-size:13px}
+.cat .row{margin-bottom:4px}
+.day{font-size:12px;color:var(--muted);font-weight:600;margin:14px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
+.exp{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;width:100%;text-align:left}
+.exp .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--bg);flex:none}
+.exp .mid{flex:1;min-width:0}
+.exp .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp .mid small{color:var(--muted);font-size:12px}
+.exp .amt{font-weight:700;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);margin-top:14px;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.btn.danger{color:var(--bad)}
+/* modal sheet */
+.overlay{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}}
+.sheet h3{font-size:18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.field{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;appearance:none;-webkit-appearance:none}
+input[type=date].field{min-height:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>div{min-width:0}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors button{width:32px;height:32px;border-radius:50%;border:3px solid transparent}
+.colors button.on{border-color:var(--text)}
+.sheet .actions{margin-top:18px}
+.sheet .actions .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+@media (min-width:700px){
+  .overlay{align-items:center}
+  .sheet{border-radius:20px}
+}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.cols .side{order:-1}}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:first-child{grid-column:span 2}
+  .stat b{font-size:18px}
+  .fab span{display:none}.fab{padding:0;width:56px;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo">₹</div>
+    <div class="title"><span id="hdrTitle">Costline</span><small class="tagline" id="hdrTag">Every rupee, every project</small></div>
+    <button class="sync" id="syncBtn" title="Sync status">Local only</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+  </div>
+  <div class="menu" id="menu">
+    <button data-act="theme">🌓 Toggle dark mode</button>
+    <button data-act="csv">📊 Export CSV (all expenses)</button>
+    <button data-act="export">⬇️ Export backup (JSON)</button>
+    <button data-act="import">⬆️ Import backup (JSON)</button>
+    <hr>
+    <button data-act="auth" id="authMenu">🔐 Sign in to sync</button>
+    <button data-act="wipe" style="color:var(--bad)">🗑️ Clear all local data</button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span id="fabLbl">New project</span></button>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept="application/json,.json" hidden>
+
+<script type="module">
+/* =====================================================================
+   FIREBASE CONFIG — paste yours here to enable cross-device sync.
+   Leave as null to run in local-only mode (data saved in this browser).
+   ===================================================================== */
+const FIREBASE_CONFIG = null;
+/* e.g.
+const FIREBASE_CONFIG = {
+  apiKey: "...", authDomain: "...", projectId: "...",
+  storageBucket: "...", messagingSenderId: "...", appId: "..."
+};
+*/
+
+const KEY = 'pet.v1' /* storage key kept for compatibility */, THEME_KEY = 'pet.theme';
+const CATS = [
+  ['Material','🧱'],['Labour','👷'],['Transport','🚚'],['Equipment','🛠️'],
+  ['Services','🧾'],['Travel','✈️'],['Food','🍱'],['Utilities','💡'],['Misc','📦']
+];
+const CAT_ICON = Object.fromEntries(CATS);
+const COLORS = ['#6366f1','#0ea5e9','#10b981','#f59e0b','#ef4444','#ec4899','#8b5cf6','#14b8a6'];
+const MODES = ['UPI','Cash','Card','Bank transfer','Cheque'];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmt = n => new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', maximumFractionDigits: 2}).format(n || 0);
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+
+/* ---------------- state ---------------- */
+let state = load();
+let view = {screen: 'home', pid: null, cat: 'All', q: ''};
+
+function blank() { return {projects: [], expenses: [], deleted: [], updatedAt: 0}; }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.projects)) return {...blank(), ...s}; } catch {}
+  return blank();
+}
+function save(push = true) {
+  state.updatedAt = Date.now();
+  localStorage.setItem(KEY, JSON.stringify(state));
+  if (push) cloud.push();
+  render();
+}
+
+const projExp = pid => state.expenses.filter(e => e.projectId === pid);
+const spentOf = pid => projExp(pid).reduce((a, e) => a + Number(e.amount || 0), 0);
+function level(spent, budget) {
+  if (!budget) return '';
+  const p = spent / budget;
+  return p > 1 ? 'bad' : p >= 0.8 ? 'warn' : '';
+}
+
+/* ---------------- rendering ---------------- */
+function render() {
+  const app = $('#app');
+  if (view.screen === 'project' && state.projects.some(p => p.id === view.pid)) renderProject(app);
+  else { view.screen = 'home'; renderHome(app); }
+  $('#fabLbl').textContent = view.screen === 'home' ? 'New project' : 'Add expense';
+  $('#hdrTitle').textContent = view.screen === 'home' ? 'Costline' : state.projects.find(p => p.id === view.pid).name;
+  $('#hdrTag').textContent = view.screen === 'home' ? 'Every rupee, every project' : 'Costline';
+}
+
+function renderHome(app) {
+  const active = state.projects.filter(p => !p.archived);
+  const totalSpent = state.expenses.reduce((a, e) => a + Number(e.amount || 0), 0);
+  const totalBudget = active.reduce((a, p) => a + Number(p.budget || 0), 0);
+  const q = view.q.toLowerCase();
+  const list = state.projects
+    .filter(p => !q || p.name.toLowerCase().includes(q) || (p.client || '').toLowerCase().includes(q))
+    .sort((a, b) => (a.archived - b.archived) || b.createdAt - a.createdAt);
+
+  app.innerHTML = `
+    <div class="stats">
+      <div class="stat"><small>Total spent</small><b>${fmt(totalSpent)}</b></div>
+      <div class="stat"><small>Total budget</small><b>${fmt(totalBudget)}</b></div>
+      <div class="stat"><small>Active projects</small><b>${active.length}</b></div>
+    </div>
+    <div class="toolbar">
+      <h2>Projects</h2>
+      ${state.projects.length > 3 ? `<input class="search" id="q" placeholder="Search projects…" value="${esc(view.q)}">` : ''}
+    </div>
+    ${state.projects.length === 0 ? `
+      <div class="empty"><b>No projects yet</b>Create your first project to start tracking expenses.<div class="actions" style="justify-content:center"><button class="btn primary" id="emptyAdd">+ New project</button></div></div>` :
+    `<div class="grid">${list.map(p => {
+      const s = spentOf(p.id), b = Number(p.budget || 0), lv = level(s, b);
+      const pct = b ? Math.min(100, s / b * 100) : 0;
+      return `<button class="pcard" style="--c:${p.color}" data-open="${p.id}">
+        <div class="row" style="align-items:center"><h3>${esc(p.name)}</h3>
+          ${p.archived ? '<span class="tag">Archived</span>' : lv === 'bad' ? '<span class="tag bad">Over budget</span>' : lv === 'warn' ? '<span class="tag warn">80%+ used</span>' : ''}</div>
+        ${p.client ? `<div class="row" style="margin-top:-6px">${esc(p.client)}</div>` : ''}
+        <div class="row"><span>Spent</span><b>${fmt(s)}</b></div>
+        ${b ? `<div class="prog"><i class="${lv}" style="width:${pct}%"></i></div>
+        <div class="row"><span>${Math.round(s / b * 100)}% of ${fmt(b)}</span><span>${b - s >= 0 ? fmt(b - s) + ' left' : fmt(s - b) + ' over'}</span></div>` :
+        `<div class="row"><span>No budget set</span><span>${projExp(p.id).length} entries</span></div>`}
+      </button>`;
+    }).join('')}</div>`}
+  `;
+  $('#q')?.addEventListener('input', e => { view.q = e.target.value; const pos = e.target.selectionStart; render(); const q2 = $('#q'); q2.focus(); q2.setSelectionRange(pos, pos); });
+  $('#emptyAdd')?.addEventListener('click', () => projectForm());
+  app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { view = {screen: 'project', pid: b.dataset.open, cat: 'All', q: ''}; render(); scrollTo(0, 0); });
+}
+
+function renderProject(app) {
+  const p = state.projects.find(x => x.id === view.pid);
+  const all = projExp(p.id).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+  const s = all.reduce((a, e) => a + Number(e.amount || 0), 0), b = Number(p.budget || 0), lv = level(s, b);
+  const byCat = {};
+  all.forEach(e => byCat[e.category] = (byCat[e.category] || 0) + Number(e.amount || 0));
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  const shown = all.filter(e => (view.cat === 'All' || e.category === view.cat) &&
+    (!view.q || (e.note || '').toLowerCase().includes(view.q.toLowerCase()) || (e.vendor || '').toLowerCase().includes(view.q.toLowerCase())));
+  const groups = {};
+  shown.forEach(e => (groups[e.date] ||= []).push(e));
+
+  app.innerHTML = `
+    <button class="back" id="back">← All projects</button>
+    <div class="phead" style="--c:${p.color}">
+      <h2>${esc(p.name)}</h2>
+      <div class="meta">${[p.client, p.archived ? 'Archived' : '', 'Created ' + new Date(p.createdAt).toLocaleDateString('en-IN')].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="stats" style="margin:0 0 12px">
+        <div class="stat"><small>Spent</small><b>${fmt(s)}</b></div>
+        <div class="stat"><small>Budget</small><b>${b ? fmt(b) : '—'}</b></div>
+        <div class="stat"><small>${b && s > b ? 'Over by' : 'Remaining'}</small><b style="color:${lv === 'bad' ? 'var(--bad)' : lv === 'warn' ? 'var(--warn)' : 'inherit'}">${b ? fmt(Math.abs(b - s)) : '—'}</b></div>
+      </div>
+      ${b ? `<div class="prog"><i class="${lv}" style="width:${Math.min(100, s / b * 100)}%"></i></div>` : ''}
+      ${p.notes ? `<p style="margin-top:10px;color:var(--muted);font-size:14px;white-space:pre-wrap">${esc(p.notes)}</p>` : ''}
+      <div class="actions">
+        <button class="btn" id="editP">Edit project</button>
+        <button class="btn" id="csvP">Export CSV</button>
+        <button class="btn" id="archP">${p.archived ? 'Unarchive' : 'Archive'}</button>
+        <button class="btn danger" id="delP">Delete</button>
+      </div>
+    </div>
+    <div class="cols">
+      <section>
+        <div class="toolbar"><h2>Expenses (${all.length})</h2>
+          ${all.length > 5 ? `<input class="search" id="q" placeholder="Search note / vendor…" value="${esc(view.q)}">` : ''}</div>
+        ${all.length ? `<div class="chips">${['All', ...cats.map(c => c[0])].map(c => `<button class="chip ${view.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${c === 'All' ? 'All' : (CAT_ICON[c] || '•') + ' ' + esc(c)}</button>`).join('')}</div>` : ''}
+        ${!all.length ? `<div class="empty"><b>No expenses yet</b>Tap “Add expense” to record the first one.</div>` :
+          !shown.length ? `<div class="empty">No matching expenses.</div>` :
+          Object.entries(groups).map(([d, items]) => `
+            <div class="day">${fmtDate(d)} · ${fmt(items.reduce((a, e) => a + Number(e.amount), 0))}</div>
+            ${items.map(e => `<button class="exp" data-exp="${e.id}">
+              <span class="dot">${CAT_ICON[e.category] || '📦'}</span>
+              <span class="mid"><b>${esc(e.note || e.category)}</b><small>${[e.category, e.vendor, e.mode].filter(Boolean).map(esc).join(' · ')}</small></span>
+              <span class="amt">${fmt(e.amount)}</span></button>`).join('')}`).join('')}
+      </section>
+      <aside class="side">
+        <div class="panel"><h3>By category</h3>
+          ${cats.length ? cats.map(([c, v]) => `<div class="cat"><div class="row"><span>${CAT_ICON[c] || '•'} ${esc(c)}</span><b>${fmt(v)}</b></div>
+            <div class="prog"><i style="width:${s ? v / s * 100 : 0}%;background:${p.color}"></i></div></div>`).join('') : '<div class="row">Nothing yet</div>'}
+        </div>
+      </aside>
+    </div>`;
+
+  $('#back').onclick = () => { view = {screen: 'home', pid: null, cat: 'All', q: ''}; render(); };
+  $('#editP').onclick = () => projectForm(p);
+  $('#csvP').onclick = () => exportCSV(p.id);
+  $('#archP').onclick = () => { p.archived = !p.archived; p.updatedAt = Date.now(); save(); toast(p.archived ? 'Project archived' : 'Project restored'); };
+  $('#delP').onclick = () => {
+    if (!confirm(`Delete "${p.name}" and its ${all.length} expense(s)? This cannot be undone.`)) return;
+    state.deleted.push(p.id, ...all.map(e => e.id));
+    state.projects = state.projects.filter(x => x.id !== p.id);
+    state.expenses = state.expenses.filter(e => e.projectId !== p.id);
+    view = {screen: 'home', pid: null, cat: 'All', q: ''};
+    save(); toast('Project deleted');
+  };
+  $('#q')?.addEventListener('input', e => { view.q = e.target.value; const pos = e.target.selectionStart; render(); const q2 = $('#q'); q2.focus(); q2.setSelectionRange(pos, pos); });
+  app.querySelectorAll('[data-cat]').forEach(c => c.onclick = () => { view.cat = c.dataset.cat; render(); });
+  app.querySelectorAll('[data-exp]').forEach(x => x.onclick = () => expenseForm(state.expenses.find(e => e.id === x.dataset.exp)));
+}
+
+/* ---------------- forms ---------------- */
+function openSheet(html) { $('#sheet').innerHTML = html; $('#overlay').classList.add('open'); }
+function closeSheet() { $('#overlay').classList.remove('open'); }
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('#menu').classList.remove('open'); } });
+
+function projectForm(p) {
+  const edit = !!p;
+  p = p || {name: '', client: '', budget: '', notes: '', color: COLORS[state.projects.length % COLORS.length]};
+  let color = p.color;
+  openSheet(`<h3>${edit ? 'Edit project' : 'New project'}</h3>
+    <form id="pf">
+      <label>Project name *</label><input class="field" name="name" required maxlength="80" value="${esc(p.name)}" placeholder="e.g. Office renovation">
+      <div class="two">
+        <div><label>Budget (₹)</label><input class="field" name="budget" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(p.budget)}" placeholder="Optional"></div>
+        <div><label>Client / site</label><input class="field" name="client" maxlength="60" value="${esc(p.client)}" placeholder="Optional"></div>
+      </div>
+      <label>Colour</label><div class="colors">${COLORS.map(c => `<button type="button" data-c="${c}" class="${c === color ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>
+      <label>Notes</label><textarea class="field" name="notes" rows="2" maxlength="500">${esc(p.notes)}</textarea>
+      <div class="actions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">${edit ? 'Save' : 'Create project'}</button></div>
+    </form>`);
+  $('#sheet').querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    color = b.dataset.c; $('#sheet').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('#cancel').onclick = closeSheet;
+  $('#pf').onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const data = {name: f.name.trim(), client: f.client.trim(), budget: f.budget ? Number(f.budget) : 0, notes: f.notes.trim(), color, updatedAt: Date.now()};
+    if (!data.name) return;
+    if (edit) Object.assign(state.projects.find(x => x.id === p.id), data);
+    else { const np = {id: uid(), createdAt: Date.now(), archived: false, ...data}; state.projects.push(np); view = {screen: 'project', pid: np.id, cat: 'All', q: ''}; }
+    closeSheet(); save(); toast(edit ? 'Project updated' : 'Project created');
+  };
+  if (!edit) setTimeout(() => $('#pf [name=name]').focus(), 50);
+}
+
+function expenseForm(e) {
+  const edit = !!e;
+  e = e || {amount: '', category: 'Material', date: today(), note: '', vendor: '', mode: 'UPI', projectId: view.pid};
+  openSheet(`<h3>${edit ? 'Edit expense' : 'Add expense'}</h3>
+    <form id="ef">
+      <div class="two">
+        <div><label>Amount (₹) *</label><input class="field" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required value="${esc(e.amount)}"></div>
+        <div><label>Date *</label><input class="field" name="date" type="date" required value="${esc(e.date)}"></div>
+      </div>
+      <div class="two">
+        <div><label>Category</label><select class="field" name="category">${CATS.map(([c, i]) => `<option ${c === e.category ? 'selected' : ''} value="${c}">${i} ${c}</option>`).join('')}</select></div>
+        <div><label>Payment mode</label><select class="field" name="mode">${MODES.map(m => `<option ${m === e.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+      </div>
+      <label>Description</label><input class="field" name="note" maxlength="120" value="${esc(e.note)}" placeholder="e.g. 50 bags cement">
+      <label>Vendor / paid to</label><input class="field" name="vendor" maxlength="60" value="${esc(e.vendor)}" placeholder="Optional">
+      ${state.projects.length > 1 ? `<label>Project</label><select class="field" name="projectId">${state.projects.map(p => `<option value="${p.id}" ${p.id === e.projectId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : ''}
+      <div class="actions">
+        ${edit ? '<button type="button" class="btn danger" id="delE">Delete</button>' : ''}
+        <button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">${edit ? 'Save' : 'Add'}</button></div>
+    </form>`);
+  $('#cancel').onclick = closeSheet;
+  $('#delE')?.addEventListener('click', () => {
+    if (!confirm('Delete this expense?')) return;
+    state.expenses = state.expenses.filter(x => x.id !== e.id); state.deleted.push(e.id);
+    closeSheet(); save(); toast('Expense deleted');
+  });
+  $('#ef').onsubmit = ev => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target));
+    const data = {amount: Math.round(Number(f.amount) * 100) / 100, date: f.date, category: f.category, mode: f.mode,
+      note: f.note.trim(), vendor: f.vendor.trim(), projectId: f.projectId || e.projectId, updatedAt: Date.now()};
+    if (!(data.amount > 0)) return;
+    if (edit) Object.assign(state.expenses.find(x => x.id === e.id), data);
+    else state.expenses.push({id: uid(), createdAt: Date.now(), ...data});
+    closeSheet(); save();
+    const p = state.projects.find(x => x.id === data.projectId), s = spentOf(p.id), lv = level(s, p.budget);
+    toast(lv === 'bad' ? `⚠️ ${p.name} is over budget` : lv === 'warn' ? `⚠️ ${Math.round(s / p.budget * 100)}% of budget used` : edit ? 'Expense updated' : 'Expense added');
+  };
+  if (!edit) setTimeout(() => $('#ef [name=amount]').focus(), 50);
+}
+
+/* ---------------- menu / misc ---------------- */
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2400); }
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportCSV(pid) {
+  const rows = [['Project', 'Date', 'Category', 'Description', 'Vendor', 'Payment mode', 'Amount (INR)']];
+  state.expenses.filter(e => !pid || e.projectId === pid).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => {
+    const p = state.projects.find(x => x.id === e.projectId);
+    rows.push([p?.name, e.date, e.category, e.note, e.vendor, e.mode, e.amount]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const name = pid ? state.projects.find(p => p.id === pid).name.replace(/[^\w-]+/g, '_') : 'all-projects';
+  download(`expenses-${name}-${today()}.csv`, '﻿' + csv, 'text/csv');
+}
+function applyTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem(THEME_KEY, t); }
+applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+$('#menuBtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('open'); };
+document.addEventListener('click', e => { if (!e.target.closest('#menu')) $('#menu').classList.remove('open'); });
+$('#menu').onclick = e => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  $('#menu').classList.remove('open');
+  if (act === 'theme') applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  if (act === 'csv') exportCSV();
+  if (act === 'export') download(`expense-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  if (act === 'import') $('#fileIn').click();
+  if (act === 'auth') cloud.toggle();
+  if (act === 'wipe' && confirm('Clear ALL data on this device? Export a backup first. (Cloud data is not deleted.)')) {
+    localStorage.removeItem(KEY); state = blank(); view = {screen: 'home', pid: null, cat: 'All', q: ''}; render(); toast('Local data cleared');
+  }
+};
+$('#fileIn').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!Array.isArray(d.projects) || !Array.isArray(d.expenses)) throw 0;
+    const merge = state.projects.length && confirm('OK = merge with existing data\nCancel = replace existing data');
+    state = merge ? mergeStates(state, d) : {...blank(), ...d};
+    save(); toast(`Imported ${d.projects.length} project(s), ${d.expenses.length} expense(s)`);
+  } catch { alert('Not a valid backup file.'); }
+  e.target.value = '';
+};
+$('#fab').onclick = () => view.screen === 'home' ? projectForm() : expenseForm();
+$('#syncBtn').onclick = () => cloud.toggle();
+
+/* merge two states: union by id, newest updatedAt wins, tombstones removed */
+function mergeStates(a, b) {
+  const deleted = [...new Set([...(a.deleted || []), ...(b.deleted || [])])];
+  const del = new Set(deleted);
+  const m = (x, y) => {
+    const map = new Map();
+    [...x, ...y].forEach(i => { const cur = map.get(i.id); if (!cur || (i.updatedAt || i.createdAt || 0) > (cur.updatedAt || cur.createdAt || 0)) map.set(i.id, i); });
+    return [...map.values()].filter(i => !del.has(i.id));
+  };
+  return {projects: m(a.projects, b.projects || []), expenses: m(a.expenses, b.expenses || []), deleted: deleted.slice(-5000), updatedAt: Date.now()};
+}
+
+/* ---------------- cloud sync (Firebase, optional) ---------------- */
+const cloud = {
+  fb: null, user: null, unsub: null, timer: null, applying: false,
+  status(txt, on) { const b = $('#syncBtn'); b.textContent = txt; b.classList.toggle('on', !!on); },
+  async init() {
+    if (!FIREBASE_CONFIG) { $('#authMenu').textContent = '🔐 Sync not configured (see README)'; return; }
+    try {
+      const v = '10.12.2', base = `https://www.gstatic.com/firebasejs/${v}/`;
+      const [app, auth, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+      const fapp = app.initializeApp(FIREBASE_CONFIG);
+      this.fb = {auth, fs, a: auth.getAuth(fapp), db: fs.getFirestore(fapp)};
+      this.status('Sign in to sync');
+      auth.onAuthStateChanged(this.fb.a, u => this.onUser(u));
+      auth.getRedirectResult(this.fb.a).catch(err => toast('Sign-in failed: ' + err.code));
+    } catch (err) { console.error(err); this.status('Offline'); }
+  },
+  async toggle() {
+    if (!this.fb) { toast(FIREBASE_CONFIG ? 'Sync unavailable (offline?)' : 'Local only — add Firebase config to enable sync'); return; }
+    const {auth} = this.fb;
+    if (this.user) { if (confirm(`Sign out ${this.user.email}? Data stays on this device.`)) auth.signOut(this.fb.a); return; }
+    const prov = new auth.GoogleAuthProvider();
+    try { await auth.signInWithPopup(this.fb.a, prov); }
+    catch (err) {
+      if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(err.code)) auth.signInWithRedirect(this.fb.a, prov);
+      else if (err.code !== 'auth/popup-closed-by-user') toast('Sign-in failed: ' + err.code);
+    }
+  },
+  ref() { return this.fb.fs.doc(this.fb.db, 'users', this.user.uid, 'data', 'main'); },
+  onUser(u) {
+    this.user = u; this.unsub?.(); this.unsub = null;
+    $('#authMenu').textContent = u ? `🚪 Sign out (${u.email})` : '🔐 Sign in to sync';
+    if (!u) { this.status('Sign in to sync'); return; }
+    this.status('Syncing…');
+    let first = true;
+    this.unsub = this.fb.fs.onSnapshot(this.ref(), snap => {
+      if (snap.metadata.hasPendingWrites) return;
+      const remote = snap.exists() ? JSON.parse(snap.data().json || '{}') : null;
+      if (first) {
+        first = false;
+        state = remote ? mergeStates(state, remote) : state;
+        this.applying = true; save(false); this.applying = false;
+        this.push(true);
+      } else if (remote && remote.updatedAt > state.updatedAt) {
+        state = {...blank(), ...remote};
+        localStorage.setItem(KEY, JSON.stringify(state)); render();
+      }
+      this.status('✓ Synced', true);
+    }, err => { console.error(err); this.status('Sync error'); toast('Sync error: ' + err.code); });
+  },
+  push(now) {
+    if (!this.user || this.applying) return;
+    this.status('Saving…');
+    clearTimeout(this.timer);
+    this.timer = setTimeout(async () => {
+      try {
+        await this.fb.fs.setDoc(this.ref(), {json: JSON.stringify(state), updatedAt: state.updatedAt});
+        this.status('✓ Synced', true);
+      } catch (err) { console.error(err); this.status('Sync error'); }
+    }, now ? 0 : 600);
+  }
+};
+
+addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
+render();
+cloud.init();
+</script>
+</body>
+</html>
