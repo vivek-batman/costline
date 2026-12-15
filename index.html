@@ -921,7 +921,6 @@ const cloud = {
       this.fb = {auth, fs, a: auth.getAuth(fapp), db: fs.getFirestore(fapp)};
       this.status('Sign in to sync');
       auth.onAuthStateChanged(this.fb.a, u => this.onUser(u));
-      auth.getRedirectResult(this.fb.a).catch(err => toast('Sign-in failed: ' + err.code));
     } catch (err) { console.error(err); this.status('Offline'); }
   },
   async toggle() {
@@ -929,10 +928,15 @@ const cloud = {
     const {auth} = this.fb;
     if (this.user) { ask('Sign out?', `${this.user.email} will be signed out. Data stays on this device.`, 'Sign out', () => auth.signOut(this.fb.a)); return; }
     const prov = new auth.GoogleAuthProvider();
+    /* No redirect fallback: browsers block its cross-site storage on github.io, so it fails without an error. */
+    const n = this.tries = (this.tries || 0) + 1;
+    this.status('Finish in Google window');
     try { await auth.signInWithPopup(this.fb.a, prov); }
     catch (err) {
-      if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(err.code)) auth.signInWithRedirect(this.fb.a, prov);
-      else if (err.code !== 'auth/popup-closed-by-user') toast('Sign-in failed: ' + err.code);
+      if (n !== this.tries || this.user) return; /* a newer click replaced this attempt */
+      this.status('Sign in to sync');
+      if (err.code === 'auth/popup-blocked') sheet('Allow the sign-in window', `<p class="muted">Your browser blocked the Google window. Allow pop-ups for this site, then try again.</p><div class="foot"><button class="btn primary" data-act="close">OK</button></div>`);
+      else toast(['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err.code) ? 'Sign-in was not finished' : 'Sign-in failed: ' + err.code);
     }
   },
   ref() { return this.fb.fs.doc(this.fb.db, 'users', this.user.uid, 'data', 'main'); },
