@@ -46,13 +46,14 @@ Without step 2 below, each device keeps its own data. Use **Settings → Export 
    service cloud.firestore {
      match /databases/{db}/documents {
        match /users/{uid}/{doc=**} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
+         allow read, write: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email == '<your Google email>' && request.auth.token.email_verified == true;
        }
      }
    }
    ```
 6. **Project settings → Your apps → Web (`</>`)** → Register, then copy `firebaseConfig`.
-7. In `index.html`, replace `const FIREBASE_CONFIG = null;` with your config object, then re-upload the file.
+7. In `index.html`, set `FIREBASE_CONFIG` to your config object, then re-upload the file.
 8. On each device, tap **Sign in to sync** (top bar or Settings) and use the same Google account.
 
 The Firebase web config is not secret. The security rules above are what limit each user to their own data.

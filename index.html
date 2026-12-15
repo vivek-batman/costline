@@ -353,16 +353,13 @@ dialog details summary{min-height:44px;display:flex;align-items:center;font-size
 <input type="file" id="fileIn" accept="application/json,.json" hidden aria-label="Backup file">
 <script type="module">
 /* =====================================================================
-   FIREBASE CONFIG — paste yours here to enable cross-device sync.
-   Leave as null to run in local-only mode (data saved in this browser).
+   FIREBASE CONFIG — enables cross-device sync. Public by design: the Firestore rules protect the data.
+   Set to null to run in local-only mode (data saved in this browser).
    ===================================================================== */
-const FIREBASE_CONFIG = null;
-/* e.g.
 const FIREBASE_CONFIG = {
-  apiKey: "...", authDomain: "...", projectId: "...",
-  storageBucket: "...", messagingSenderId: "...", appId: "..."
+  apiKey: "AIzaSyDkMHJtGpYgfMuNhPwrvSOQ9QYhxaAcSBk", authDomain: "costline-2588a.firebaseapp.com", projectId: "costline-2588a",
+  storageBucket: "costline-2588a.firebasestorage.app", messagingSenderId: "530419470731", appId: "1:530419470731:web:848b5cdbab1271c8d11f8e"
 };
-*/
 
 const KEY = 'pet.v1' /* storage key kept for compatibility */, THEME_KEY = 'pet.theme', ACC_KEY = 'pet.lastAccount';
 const THEMES = [{"id": "studioLime", "name": "Studio Lime", "bg": "#EFF0F3", "base": "#EFF0F3", "sw": ["#FFFFFF", "#14160F", "#C8F031"]}, {"id": "softAmber", "name": "Soft Amber", "bg": "linear-gradient(125deg,#E3E4E8 0%,#F3F0E2 50%,#FBE9AE 100%)", "base": "#EDEBE2", "sw": ["#FFFEFA", "#2C2C2C", "#FFD65C"]}, {"id": "auroraGlass", "name": "Aurora Glass", "bg": "linear-gradient(160deg,#123457 0%,#0A223C 55%,#07464A 100%)", "base": "#0A223C", "sw": ["#153450", "#3AF7BD", "#8760F1"]}, {"id": "indigoBento", "name": "Indigo Bento", "bg": "#E5E4F4", "base": "#E5E4F4", "sw": ["#FFFFFF", "#5243F4", "#6565BF"]}, {"id": "forestReport", "name": "Forest Report", "bg": "#FCFCFC", "base": "#FCFCFC", "sw": ["#FFFFFF", "#01572A", "#49AB70"]}, {"id": "emeraldMobile", "name": "Emerald Mobile", "bg": "linear-gradient(180deg,#015635 0%,#014931 100%)", "base": "#014931", "sw": ["#FAFCF9", "#0B7A3F", "#D2FB95"]}, {"id": "monoStudio", "name": "Mono Studio", "bg": "linear-gradient(135deg,#DEDEDE 0%,#D2D2D2 100%)", "base": "#D5D5D5", "sw": ["#F4F4F4", "#010101", "#727272"]}, {"id": "slateClassic", "name": "Slate Classic", "bg": "#D8E2EC", "base": "#D8E2EC", "sw": ["#F6F7F9", "#2F67BA", "#7E57AA"]}];
@@ -887,20 +884,33 @@ $('#fileIn').onchange = async e => {
   const done = s => { state = s; if (dlg.open) dlg.close(); save(); toast(`Restored ${d.projects.length} projects, ${d.expenses.length} transactions`); };
   if (!state.projects.length && !state.expenses.length) return done(shape(d));
   sheet('Restore backup', `<p class="muted">The file has ${d.projects.length} projects and ${d.expenses.length} transactions. Merge them with what is here, or replace everything here?</p><div class="foot"><button class="btn danger" id="rep">Replace</button><button class="btn primary" id="mer">Merge</button></div>`);
-  $('#rep').onclick = () => done(shape(d)); $('#mer').onclick = () => done(mergeStates(state, d));
+  $('#rep').onclick = () => done(replaceWith(d)); $('#mer').onclick = () => done(mergeStates(state, d));
 };
 
-/* merge two states: union by id, newest updatedAt wins, tombstones removed */
+/* merge two states: union by id, newest updatedAt wins, tombstones removed.
+   Every device must reach the same result from the same inputs, so ties are broken by content. */
+const LISTS = ['projects', 'expenses', 'accounts', 'goals', 'budgets'];
 function mergeStates(a, b) {
   a = shape(a); b = shape(b);
-  const deleted = [...new Set([...a.deleted, ...b.deleted])], del = new Set(deleted);
-  const m = k => { const map = new Map(); [...a[k], ...b[k]].forEach(i => { const c = map.get(i.id); if (!c || (i.updatedAt || i.createdAt || 0) > (c.updatedAt || c.createdAt || 0)) map.set(i.id, i); }); return [...map.values()].filter(i => !del.has(i.id)); };
-  return {projects: m('projects'), expenses: m('expenses'), accounts: m('accounts'), goals: m('goals'), budgets: m('budgets'), deleted: deleted.slice(-5000), updatedAt: Date.now()};
+  const deleted = [...new Set([...a.deleted, ...b.deleted])].sort().slice(-5000), del = new Set(deleted), at = i => i.updatedAt || i.createdAt || 0;
+  const m = k => { const map = new Map(); [...a[k], ...b[k]].forEach(i => { const c = map.get(i.id); if (!c || at(i) > at(c) || (at(i) === at(c) && JSON.stringify(i) > JSON.stringify(c))) map.set(i.id, i); }); return [...map.values()].filter(i => !del.has(i.id)); };
+  return {...Object.fromEntries(LISTS.map(k => [k, m(k)])), deleted, updatedAt: Date.now()};
+}
+const canon = s => JSON.stringify([...LISTS.map(k => [...s[k]].sort((x, y) => x.id < y.id ? -1 : 1)), [...s.deleted].sort()]);
+/* Replace everything here with a backup. Dropped records become tombstones and restored ones count as
+   new edits, so a sync does not bring the old data back. Ids deleted earlier get a new id. */
+function replaceWith(d) {
+  d = shape(d);
+  const gone = new Set(state.deleted), t = Date.now(), ids = {}, has = new Set(LISTS.flatMap(k => d[k].map(i => i.id)));
+  has.forEach(id => { if (gone.has(id)) ids[id] = uid(); });
+  const out = Object.fromEntries(LISTS.map(k => [k, d[k].map(i => ({...i, id: ids[i.id] || i.id, updatedAt: t}))]));
+  out.expenses.forEach(e => { const a = ids[accId(e)]; if (a) e.accountId = a; for (const k of ['projectId', 'toAccountId']) if (ids[e[k]]) e[k] = ids[e[k]]; });
+  return shape({...out, deleted: [...gone, ...LISTS.flatMap(k => state[k].map(i => i.id)).filter(id => !has.has(id))], updatedAt: t});
 }
 
 /* ---------------- cloud sync (Firebase, optional) ---------------- */
 const cloud = {
-  fb: null, user: null, unsub: null, timer: null, applying: false, txt: 'Local only',
+  fb: null, user: null, unsub: null, timer: null, busy: false, again: false, held: false, txt: 'Local only',
   status(txt) { this.txt = txt; const b = $('#sync'); if (b) b.textContent = txt; },
   async init() {
     if (!FIREBASE_CONFIG) return;
@@ -930,34 +940,52 @@ const cloud = {
     this.user = u; this.unsub?.(); this.unsub = null;
     if (!u) { this.status('Sign in to sync'); render(); return; }
     this.status('Syncing…');
-    let first = true;
     this.unsub = this.fb.fs.onSnapshot(this.ref(), snap => {
-      if (snap.metadata.hasPendingWrites) return;
-      const remote = snap.exists() ? JSON.parse(snap.data().json || '{}') : null;
-      if (first) {
-        first = false;
-        state = remote ? mergeStates(state, remote) : state;
-        this.applying = true; save(false); this.applying = false;
-        this.push(true);
-      } else if (remote && remote.updatedAt > state.updatedAt) {
-        state = shape(remote);
-        ls.set(KEY, JSON.stringify(state)); render();
-      }
-      this.status('Synced');
-    }, err => { console.error(err); this.status('Sync error'); toast('Sync error: ' + err.code); });
+      const remote = this.read(snap);
+      this.take(remote);
+      if (!snap.exists() || canon(mergeStates(state, remote)) !== canon(remote)) this.push(true);
+      else if (!this.busy) this.status('Synced');
+    }, err => this.fail(err));
+  },
+  read: snap => shape(snap.exists() ? JSON.parse(snap.data().json || '{}') : {}),
+  /* bring cloud records in. Held back while a form is open, so an edit in progress is not lost. */
+  take(remote) {
+    const next = mergeStates(state, remote);
+    if (canon(next) === canon(state)) return;
+    if (dlg.open) { this.held = true; return; }
+    state = next; ls.set(KEY, JSON.stringify(state)); render();
+  },
+  fail(err) {
+    console.error(err);
+    if (!navigator.onLine || ['unavailable', 'deadline-exceeded'].includes(err.code)) { this.status('Offline'); clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 30000); return; }
+    this.status('Sync error'); toast(err.code === 'permission-denied' ? 'This Google account cannot use Costline sync. Your data is still on this device.' : 'Sync error: ' + (err.code || err.message));
   },
   push(now) {
-    if (!this.user || this.applying) return;
+    if (!this.user) return;
     this.status('Saving…');
     clearTimeout(this.timer);
-    this.timer = setTimeout(async () => {
-      try {
-        await this.fb.fs.setDoc(this.ref(), {json: JSON.stringify(state), updatedAt: state.updatedAt});
-        this.status('Synced');
-      } catch (err) { console.error(err); this.status('Sync error'); }
-    }, now ? 0 : 600);
+    this.timer = setTimeout(() => this.flush(), now ? 0 : 600);
+  },
+  /* read the cloud copy, merge, then write, in one transaction: two devices saving together cannot overwrite each other */
+  async flush() {
+    if (!this.user) return;
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    const {uid: who} = this.user, ref = this.ref();
+    try {
+      const merged = await this.fb.fs.runTransaction(this.fb.db, async t => {
+        const snap = await t.get(ref), remote = this.read(snap), m = mergeStates(state, remote);
+        if (!snap.exists() || canon(m) !== canon(remote)) t.set(ref, {json: JSON.stringify(m), updatedAt: m.updatedAt});
+        return m;
+      });
+      if (this.user?.uid === who) { this.take(merged); this.status('Synced'); }
+    } catch (err) { this.fail(err); }
+    this.busy = false;
+    if (this.again) { this.again = false; this.push(true); }
   }
 };
+dlg.addEventListener('close', () => { if (cloud.held) { cloud.held = false; cloud.push(true); } });
+addEventListener('online', () => cloud.fb ? cloud.push(true) : cloud.init());
 
 addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
 applyTheme(ls.get(THEME_KEY) || '', false);
