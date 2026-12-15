@@ -6,10 +6,11 @@ A single-file web app (`index.html`) that tracks expenses by project. It works o
 ## Features
 - **Home**: balance, this month's income and spend, alerts, projects, 12-month chart, savings goals
 - **Transactions**: expenses, income and transfers, with filters, search, and cleared / pending / monthly status
+- **Calendar**: spend and income per day, monthly items due, and add an entry on any day
 - **Budgets**: monthly budget per category, planned against actual
 - **Reports**: spend by category, by period and project, with CSV and PDF export
 - **Projects**: budget, client/site, dates, notes, timeline, archive
-- **Settings**: six themes, accounts with opening balances, backup and restore
+- **Settings**: eight themes, accounts with opening balances, backup and restore
 - Works on phone, tablet and desktop. Can be added to the home screen
 - Data is saved in the browser (localStorage). Optional Firebase sync works across devices
 
