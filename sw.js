@@ -1,7 +1,7 @@
 /* Costline offline support. The network copy wins, so a new version shows on the next open;
    the saved copy is used when offline or when the network takes over 3 seconds.
    Expense data is not stored here: it stays in localStorage. */
-const CACHE = 'costline-v1';
+const CACHE = 'costline-v2';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
