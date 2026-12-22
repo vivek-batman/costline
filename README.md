@@ -5,11 +5,14 @@ A spending log that tracks expenses by project. It works on phone, tablet and de
 
 ## Features
 - **Home**: total spend, this month and this financial year, daily average, due reminders, projects, 12-month chart, categories
+- **Quick add**: type or say `cement 4500 Site A`. The app shows the amount, category, project, date and payment mode it read before you add it
+- **Receipts**: up to 4 photos per expense, shrunk to about 350 KB or less each
+- **Monthly PDF**: a client-ready summary per project, with optional vendor names and receipt photos
 - **Transactions**: expenses with filters, search, and cleared / pending / monthly status
 - **Calendar**: spend per day, monthly items due, and add an expense on any day
 - **Reports**: spend by category, by period and project, with CSV and PDF export
 - **Projects**: client/site, dates, notes, timeline, archive
-- **Settings**: eight themes, payment accounts, backup and restore
+- **Settings**: eight themes, your own categories (add, rename, remove), payment accounts, backup and restore
 - Works on phone, tablet and desktop. Installs as an app and works offline
 - Data is saved in the browser (localStorage). Optional Firebase sync works across devices
 
@@ -61,6 +64,10 @@ The Firebase web config is not secret. The security rules above are what limit e
 
 ## Data and limits
 - Firestore stores all of a user's data in one document. Its 1 MB limit fits roughly 4,000–5,000 expenses.
+- Receipt photos are stored separately, one Firestore document each under `users/<uid>/receipts`, so they do not use that 1 MB. The rules above already cover them. They count towards the project's total Firestore storage.
+- A photo is downloaded to a device the first time it is opened there. A JSON backup includes only the photos already on that device.
+- PDF pages are images, so their text cannot be selected or searched.
+- Voice entry uses the browser's speech service, which may send the audio to the browser's maker. Browsers without it show no microphone button.
 - When two devices edit at once, each record keeps its newest edit. Deletions are tracked and synced.
 - Clearing browser data removes the local copy. Cloud data and JSON backups are not affected.
 - A monthly item is not added automatically. Home shows a reminder from 7 days before it is due, and **Record** adds it.

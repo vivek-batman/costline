@@ -256,6 +256,29 @@ td.num,th.num{text-align:right}
 .colors input:checked+span{box-shadow:0 0 0 3px var(--surface-raised),0 0 0 5px var(--text)}
 .colors input:focus-visible+span{outline:2px solid var(--primary);outline-offset:6px}
 
+/* quick add, receipts, category icons */
+.quick form{display:flex;gap:8px}
+.quick .field{flex:1}
+.quick .btn{flex:none}
+.quick .mic{width:48px;padding:0}
+.quick .mic.on{background:var(--negative);color:var(--surface);border-color:var(--negative)}
+.quick .out{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;min-height:24px}
+.quick .out .chip{color:var(--text);max-width:100%}
+.photos{display:flex;flex-wrap:wrap;gap:8px}
+.photo{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--track);display:grid;place-items:center;font-size:11px;line-height:14px;text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img:not([src]){display:none}
+.photo .rm{position:absolute;top:0;right:0;width:32px;height:32px;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;border-radius:0 0 0 10px}
+.photo.add{border:1px dashed color-mix(in srgb,var(--text) 40%,transparent);background:none;cursor:pointer}
+.photo.add:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.photo.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.big-photo{width:100%;min-height:120px;border-radius:12px;background:var(--track);display:block}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.icons label{position:relative;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--track)}
+.icons input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.icons label:has(:checked){background:var(--primary);color:var(--on-primary)}
+.icons label:has(:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
+
 /* settings */
 .line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0}
 .line+.line{border-top:1px solid var(--border)}
@@ -343,7 +366,7 @@ dialog details summary{min-height:44px;display:flex;align-items:center;font-size
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /></symbol><symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17" /> <path d="M17 17H7V7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-brick-wall" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 9v6" /> <path d="M16 15v6" /> <path d="M16 3v6" /> <path d="M3 15h18" /> <path d="M3 9h18" /> <path d="M8 15v6" /> <path d="M8 3v6" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M16 2v3" /> <path d="M17 15.5v1.7l1 .625" /> <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /> <path d="M3 9h9.873" /> <path d="M8 2v3" /> <circle cx="17" cy="17" r="5" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="10" r="3" /> <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></symbol><symbol id="i-currency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /> <line x1="3" x2="6" y1="3" y2="6" /> <line x1="21" x2="18" y1="3" y2="6" /> <line x1="3" x2="6" y1="21" y2="18" /> <line x1="21" x2="18" y1="21" y2="18" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" /> <path d="M8 10v4" /> <path d="M12 10v2" /> <path d="M16 10v6" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m8 11 4 4 4-4" /> <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" /></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /></symbol><symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17" /> <path d="M17 17H7V7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-brick-wall" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 9v6" /> <path d="M16 15v6" /> <path d="M16 3v6" /> <path d="M3 15h18" /> <path d="M3 9h18" /> <path d="M8 15v6" /> <path d="M8 3v6" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M16 2v3" /> <path d="M17 15.5v1.7l1 .625" /> <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /> <path d="M3 9h9.873" /> <path d="M8 2v3" /> <circle cx="17" cy="17" r="5" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="10" r="3" /> <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></symbol><symbol id="i-currency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /> <line x1="3" x2="6" y1="3" y2="6" /> <line x1="21" x2="18" y1="3" y2="6" /> <line x1="3" x2="6" y1="21" y2="18" /> <line x1="21" x2="18" y1="21" y2="18" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" /> <path d="M8 10v4" /> <path d="M12 10v2" /> <path d="M16 10v6" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m8 11 4 4 4-4" /> <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
 <nav class="side canvas" id="side" aria-label="Main"></nav>
 <header class="top canvas" id="top"></header>
 <main id="app"></main>
@@ -370,7 +393,6 @@ const CATS = [
   ['Services','receipt'],['Travel','plane'],['Food','utensils'],['Utilities','zap'],
   ['Housing','house'],['Shopping','shopping-cart'],['Health','heart-pulse'],['Misc','package']
 ];
-const CAT_ICON = Object.fromEntries(CATS);
 const COLORS = ['#6366f1','#0ea5e9','#10b981','#f59e0b','#ef4444','#ec4899','#8b5cf6','#14b8a6'];
 const MODES = ['UPI','Cash','Card','Bank transfer','Cheque'];
 const ACC_TYPES = {bank: ['Bank','landmark'], card: ['Card','credit-card'], upi: ['UPI','smartphone'], cash: ['Cash','wallet']};
@@ -411,10 +433,10 @@ const DEFAULT_ACCOUNTS = () => [
   {id: 'bank', name: 'Bank account', type: 'bank', last4: '', opening: 0, createdAt: 0, updatedAt: 0},
   {id: 'cash', name: 'Cash', type: 'cash', last4: '', opening: 0, createdAt: 0, updatedAt: 0}
 ];
-function blank() { return {projects: [], expenses: [], accounts: DEFAULT_ACCOUNTS(), goals: [], budgets: [], deleted: [], updatedAt: 0}; }
+function blank() { return {projects: [], expenses: [], accounts: DEFAULT_ACCOUNTS(), goals: [], budgets: [], categories: [], deleted: [], updatedAt: 0}; }
 function shape(s) {
   const r = {...blank(), ...s};
-  for (const k of ['projects','expenses','accounts','goals','budgets','deleted']) if (!Array.isArray(r[k])) r[k] = blank()[k];
+  for (const k of ['projects','expenses','accounts','goals','budgets','categories','deleted']) if (!Array.isArray(r[k])) r[k] = blank()[k];
   if (!r.accounts.length) r.accounts = DEFAULT_ACCOUNTS();
   return r;
 }
@@ -433,6 +455,23 @@ function save(push = true) {
   render();
 }
 
+/* ---------------- categories ----------------
+   Built-in categories have no record until edited; an edited one is a record with `base`. Expenses store the category name.
+   `was` keeps earlier names, so an expense arriving from another device under an old name still lands in the right place. */
+let cats = [], catAlias = {}, catIcon = {};
+function readCats() {
+  const over = {}, seen = new Set(), at = c => c.updatedAt || 0;
+  state.categories.forEach(c => { if (c.base && (!over[c.base] || at(c) > at(over[c.base]))) over[c.base] = c; });
+  const all = [...CATS.map(([n, i]) => over[n] || {base: n, name: n, icon: i}), ...state.categories.filter(c => !c.base).sort((a, b) => a.createdAt - b.createdAt)];
+  cats = all.filter(c => !c.hidden && !seen.has(c.name.toLowerCase()) && seen.add(c.name.toLowerCase()));
+  catAlias = {}; catIcon = {};
+  [...cats, ...all].forEach(c => { catIcon[c.name] ||= c.icon; [c.base, ...(c.was || [])].forEach(n => { if (n && n !== c.name) catAlias[n] = c.name; }); });
+  all.forEach(c => delete catAlias[c.name]);
+}
+const catOf = e => catAlias[e.category] || e.category;
+const baseCat = b => cats.find(c => c.base === b)?.name;
+const miscCat = () => baseCat('Misc') || cats[0].name;
+
 /* Records made before this version have no type, account or status. These read them without rewriting them. */
 const typ = e => e.type || 'expense';
 const accId = e => e.accountId || (e.mode === 'Cash' ? 'cash' : 'bank');
@@ -445,7 +484,7 @@ const total = (list, t = 'expense') => list.reduce((a, e) => a + (typ(e) === t ?
 const inRange = (list, [a, b]) => list.filter(e => e.date >= a && e.date <= b);
 const spentOf = pid => total(state.expenses.filter(e => e.projectId === pid));
 const budgetOf = cat => toP(state.budgets.find(b => b.id === cat)?.amount);
-const title = e => e.note || e.vendor || (typ(e) === 'expense' ? e.category : typ(e) === 'income' ? 'Income' : 'Transfer');
+const title = e => e.note || e.vendor || (typ(e) === 'expense' ? catOf(e) : typ(e) === 'income' ? 'Income' : 'Transfer');
 function accBal(a) {
   return state.expenses.reduce((s, e) => {
     const t = typ(e), v = paise(e);
@@ -455,7 +494,7 @@ function accBal(a) {
 }
 function level(spent, budget) { if (!budget) return ''; const p = spent / budget; return p > 1 ? 'b' : p >= .8 ? 'w' : ''; }
 function byCat(list) {
-  const m = {}; list.forEach(e => { if (typ(e) === 'expense') m[e.category] = (m[e.category] || 0) + paise(e); });
+  const m = {}; list.forEach(e => { if (typ(e) === 'expense') { const c = catOf(e); m[c] = (m[c] || 0) + paise(e); } });
   return Object.entries(m).sort((a, b) => b[1] - a[1]);
 }
 function dueIn(ym) { /* monthly items expected in a month and not yet recorded */
@@ -493,10 +532,10 @@ function txRow(e, cur) {
   const t = typ(e), a = acc(accId(e)), to = acc(e.toAccountId), pr = proj(e.projectId);
   const sub = [dFmt(e.date, {day: 'numeric', month: 'short'}), t === 'transfer' ? `${a?.name || '—'} → ${to?.name || '—'}` : a?.name, pr?.name].filter(Boolean).map(esc).join(' · ');
   return `<a class="tx" href="#/transactions/${esc(e.id)}" ${cur ? 'aria-current="true"' : ''}>
-    <span class="ico">${ic(t === 'income' ? 'arrow-down-left' : t === 'transfer' ? 'arrow-left-right' : CAT_ICON[e.category] || 'package')}</span>
+    <span class="ico">${ic(t === 'income' ? 'arrow-down-left' : t === 'transfer' ? 'arrow-left-right' : catIcon[catOf(e)] || 'package')}</span>
     <span class="mid"><b class="trunc">${esc(title(e))}</b><span class="cap muted trunc" style="display:block">${sub}</span></span>
-    ${pending(e) ? '<span class="chip">Pending</span>' : ''}
-    <span class="chip cat">${esc(t === 'expense' ? e.category : t === 'income' ? 'Income' : 'Transfer')}</span>
+    ${e.receipts?.length ? `<span class="muted" title="Has receipt photo">${ic('paperclip')}<span class="sr">Has receipt photo</span></span>` : ''}${pending(e) ? '<span class="chip">Pending</span>' : ''}
+    <span class="chip cat">${esc(t === 'expense' ? catOf(e) : t === 'income' ? 'Income' : 'Transfer')}</span>
     <span class="amt num ${t === 'income' ? 'pos' : ''}">${t === 'income' ? '+' : t === 'expense' ? '−' : ''}${fmt(paise(e))}</span></a>`;
 }
 const sortTx = l => l.sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
@@ -586,6 +625,7 @@ const screens = {
     return `<div class="grid">
       <section class="banner canvas"><div class="row"><div style="flex:1;min-width:0"><span class="label muted">${dFmt(today(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</span><h1>${hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'}</h1><span class="label muted">Every rupee, every project</span></div>${tools()}</div>
         <div class="low"><div><span class="label">Total spent across projects</span><div class="amount num">${fmt(total(exps()))}</div></div><span class="pill num">${ic('folder-kanban')}${active.length} active project${active.length === 1 ? '' : 's'}</span></div></section>
+      ${quickBar()}
       <section class="card" style="--m:4;--t:4;--d:4"><div class="label muted">Spent in ${mName(m)}</div><div class="amount num">${fmt(out)}</div><div class="delta cap muted">${delta(out, total(prev), false)}</div>
         <div class="mini" role="img" aria-label="Daily spend in ${mName(m, {month: 'long'})}; the highest day is ${fmt(Math.max(...perDay))}">${perDay.map((v, i) => `<i class="${v ? 'on' : ''}" style="height:${v ? Math.max(12, v / peak * 100) : 8}%" title="${i + 1} ${mName(m)}: ${fmt(v)}"></i>`).join('')}</div><div class="axis cap muted" style="margin-top:6px"><span>1 ${mName(m)}</span><span>${days} ${mName(m)}</span></div></section>
       ${kpi('Spent this financial year', total(fy), `${fy.length} expense${fy.length === 1 ? '' : 's'}`, '--m:4;--t:4;--d:4')}
@@ -596,7 +636,7 @@ const screens = {
       ${bars(exps(), '--m:4;--t:8;--d:12')}
       ${cats.length ? `<div class="sec canvas"><h2>Categories in ${mName(m, {month: 'long'})}</h2><a class="link" href="#/reports">Reports${ic('chevron-right')}</a></div>
       <section class="card"><div class="seg2" aria-hidden="true">${tops.map(([, v], i) => `<i style="flex:${v};background:var(--c${i})"></i>`).join('')}</div><div class="legend label">${tops.map(([c, v], i) => `<span><i class="sw" style="background:var(--c${i})"></i>${esc(c)} <b class="num">${(v / out * 100).toFixed(0)}%</b></span>`).join('')}</div></section>
-      <div class="tiles">${cats.map(([c, s]) => `<div class="card tile"><span class="ico">${ic(CAT_ICON[c] || 'package')}</span><span class="label muted">${esc(c)}</span><b class="num">${fmt(s)}</b><div class="prog"><i style="width:${s / out * 100}%"></i></div><span class="cap num muted">${(s / out * 100).toFixed(0)}% of ${mName(m)} spend</span></div>`).join('')}</div>` : ''}
+      <div class="tiles">${cats.map(([c, s]) => `<div class="card tile"><span class="ico">${ic(catIcon[c] || 'package')}</span><span class="label muted">${esc(c)}</span><b class="num">${fmt(s)}</b><div class="prog"><i style="width:${s / out * 100}%"></i></div><span class="cap num muted">${(s / out * 100).toFixed(0)}% of ${mName(m)} spend</span></div>`).join('')}</div>` : ''}
       <section class="card"><div class="head"><h2>Recent expenses</h2>${recent.length ? `<a class="link" href="#/transactions">See all${ic('chevron-right')}</a>` : ''}</div>${recent.length ? recent.map(e => txRow(e)).join('') : empty('receipt-text', 'No expenses yet', addBtn())}</section>
     </div>`;
   },
@@ -660,9 +700,10 @@ const screens = {
   settings() {
     return `<div class="grid">${installCard()}
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Payment accounts</h2><button class="link" data-act="account">${ic('plus')}Add</button></div>${state.accounts.map(a => `<button class="line" data-act="account" data-id="${esc(a.id)}"><span class="ico">${ic((ACC_TYPES[a.type] || ACC_TYPES.bank)[1])}</span><span class="mid"><b class="trunc" style="display:block;font-weight:600">${esc(a.name)}</b><span class="cap muted">${(ACC_TYPES[a.type] || ACC_TYPES.bank)[0]}${a.last4 ? ' ending ' + esc(a.last4) : ''}</span></span>${ic('chevron-right')}</button>`).join('')}</section>
+      <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Categories</h2><button class="link" data-act="cat">${ic('plus')}Add</button></div>${cats.map(c => { const n = exps().filter(e => catOf(e) === c.name).length; return `<button class="line" data-act="cat" data-id="${esc(c.id || 'base:' + c.base)}"><span class="ico">${ic(c.icon)}</span><span class="mid"><b class="trunc" style="display:block;font-weight:600">${esc(c.name)}</b><span class="cap muted">${n ? `${n} expense${n === 1 ? '' : 's'}` : 'Not used yet'}</span></span>${ic('chevron-right')}</button>`; }).join('')}</section>
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Theme</h2></div><div class="themes">${THEMES.map(t => `<button class="theme" data-act="theme" data-id="${t.id}" aria-pressed="${t.id === curTheme()}"><span class="sample" style="background:${t.bg}">${t.sw.map((c, i) => `<i style="background:${c};height:${[100, 60, 80][i]}%"></i>`).join('')}</span><span class="label">${t.name}</span></button>`).join('')}</div></section>
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Backup and data</h2></div>
-        ${[['csv', 'download', 'Export CSV', 'Every expense, for Excel or Sheets'], ['export', 'download', 'Export backup', 'One JSON file with everything'], ['import', 'upload', 'Restore backup', 'Merge with or replace what is here'], ['wipe', 'trash-2', 'Clear data on this device', 'Export a backup first']].map(([a, i, t, s]) => `<button class="line" data-act="${a}"><span class="ico ${a === 'wipe' ? 'neg' : ''}">${ic(i)}</span><span class="mid"><b style="display:block;font-weight:600">${t}</b><span class="cap muted">${s}</span></span></button>`).join('')}</section>
+        ${[['csv', 'download', 'Export CSV', 'Every expense, for Excel or Sheets'], ['export', 'download', 'Export backup', 'One file with everything, including photos on this device'], ['import', 'upload', 'Restore backup', 'Merge with or replace what is here'], ['wipe', 'trash-2', 'Clear data on this device', 'Export a backup first']].map(([a, i, t, s]) => `<button class="line" data-act="${a}"><span class="ico ${a === 'wipe' ? 'neg' : ''}">${ic(i)}</span><span class="mid"><b style="display:block;font-weight:600">${t}</b><span class="cap muted">${s}</span></span></button>`).join('')}</section>
       <section class="card" style="--m:4;--t:8;--d:6"><div class="head"><h2>Sync</h2></div><p class="label muted" style="margin-bottom:14px">${!FIREBASE_CONFIG ? 'Sync is not set up, so data stays in this browser. The README explains how to turn it on.' : cloud.user ? `Signed in as ${esc(cloud.user.email)}. ${esc(cloud.txt)}.` : 'Sign in with the same Google account on each device.'}</p>${FIREBASE_CONFIG ? `<button class="btn" data-act="auth">${ic('cloud')}${cloud.user ? 'Sign out' : 'Sign in to sync'}</button>` : ''}</section></div>`;
   }
 };
@@ -673,14 +714,14 @@ function filterFields(cls) {
   const sel = (k, lab, opts) => `<label class="${cls === 'desk' ? 'desk' : 'f'}"><span class="${cls === 'desk' ? 'sr' : ''}">${lab}</span><select class="field" data-fil="${k}">${opts}</select></label>`;
   const o = (v, l, k) => `<option value="${esc(v)}" ${filter[k] === v ? 'selected' : ''}>${esc(l)}</option>`;
   return sel('period', 'Period', PERIODS.map(([v, l]) => o(v, l, 'period')).join('')) +
-    sel('category', 'Category', o('', 'All categories', 'category') + CATS.map(([c]) => o(c, c, 'category')).join('')) +
+    sel('category', 'Category', o('', 'All categories', 'category') + [...new Set([...cats.map(c => c.name), ...exps().map(catOf)])].filter(Boolean).map(c => o(c, c, 'category')).join('')) +
     sel('account', 'Account', o('', 'All accounts', 'account') + state.accounts.map(a => o(a.id, a.name, 'account')).join('')) +
     sel('project', 'Project', o('', 'All projects', 'project') + state.projects.map(p => o(p.id, p.name, 'project')).join(''));
 }
 function paintList() {
   const box = $('#txlist'); if (!box) return;
   const q = filter.q.trim().toLowerCase();
-  const base = inRange(exps(), range(filter.period)).filter(e => (!filter.category || (typ(e) === 'expense' && e.category === filter.category)) && (!filter.account || accId(e) === filter.account || e.toAccountId === filter.account) && (!filter.project || e.projectId === filter.project) && (!filter.day || e.date === filter.day) && (!q || [e.note, e.vendor, e.category].some(x => (x || '').toLowerCase().includes(q))));
+  const base = inRange(exps(), range(filter.period)).filter(e => (!filter.category || (catOf(e) === filter.category)) && (!filter.account || accId(e) === filter.account || e.toAccountId === filter.account) && (!filter.project || e.projectId === filter.project) && (!filter.day || e.date === filter.day) && (!q || [e.note, e.vendor, catOf(e)].some(x => (x || '').toLowerCase().includes(q))));
   const by = {All: base, Cleared: base.filter(e => !pending(e)), Pending: base.filter(pending), Recurring: base.filter(e => e.recurringId)};
   $('#tabs').innerHTML = Object.entries(by).map(([k, l]) => `<button class="tab" data-act="tab" data-id="${k}" aria-pressed="${k === filter.status}">${k} <span class="num">${l.length}</span></button>`).join('');
   const n = ['period', 'category', 'account', 'project', 'day'].filter(k => filter[k] !== F0[k]).length, any = n || q;
@@ -690,10 +731,11 @@ function paintList() {
     ${list.length ? txGroups(list, route().id) : exps().length ? empty('search', 'Nothing matches these filters') : empty('receipt-text', 'No transactions yet', addBtn())}</section>`;
 }
 function txDetail(e) {
-  const t = typ(e), rows = [['Date', dFmt(e.date, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})], t === 'expense' && ['Category', e.category], [t === 'transfer' ? 'From' : 'Account', acc(accId(e))?.name], t === 'transfer' && ['To', acc(e.toAccountId)?.name], t === 'expense' && ['Payment mode', e.mode], ['Project', proj(e.projectId)?.name], [t === 'income' ? 'Received from' : 'Paid to', e.vendor], ['Description', e.note], e.recurringId && ['Repeats', 'Monthly']].filter(r => r && r[1]);
+  const t = typ(e), rows = [['Date', dFmt(e.date, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})], t === 'expense' && ['Category', catOf(e)], [t === 'transfer' ? 'From' : 'Account', acc(accId(e))?.name], t === 'transfer' && ['To', acc(e.toAccountId)?.name], t === 'expense' && ['Payment mode', e.mode], ['Project', proj(e.projectId)?.name], [t === 'income' ? 'Received from' : 'Paid to', e.vendor], ['Description', e.note], e.recurringId && ['Repeats', 'Monthly']].filter(r => r && r[1]);
   return `<aside class="detail" aria-label="Transaction details"><a class="btn sm" style="margin-bottom:16px" href="#/transactions">${ic('arrow-left')}Back</a>
     <div class="label">${t === 'income' ? 'Income' : t === 'transfer' ? 'Transfer' : 'Expense'}</div><div class="big num">${fmt(paise(e))}</div><span class="chip">${ic(pending(e) ? 'calendar-clock' : 'check')}${pending(e) ? 'Pending' : 'Cleared'}</span>
     <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${e.receipts?.length ? `<div class="photos" style="margin-bottom:18px">${e.receipts.map(id => `<button class="photo" data-act="photo" data-id="${esc(id)}" aria-label="Open receipt photo">${thumb(id)}</button>`).join('')}</div>` : ''}
     <div class="actions"><button class="btn sm" data-act="edit" data-id="${esc(e.id)}">${ic('pencil')}Edit</button>${pending(e) ? `<button class="btn sm" data-act="clearit" data-id="${esc(e.id)}">${ic('check')}Mark cleared</button>` : ''}<button class="btn sm" data-act="del" data-id="${esc(e.id)}">${ic('trash-2')}Delete</button></div></aside>`;
 }
 function projectPage(p) {
@@ -701,7 +743,8 @@ function projectPage(p) {
   return `<div class="grid"><section class="card"><div class="head" style="flex-wrap:wrap"><i class="dot" style="background:${esc(p.color)}"></i><span class="label muted" style="flex:1 1 160px">${[p.client, p.archived && 'Archived', p.start && 'Starts ' + dFmt(p.start), p.end && 'Ends ' + dFmt(p.end)].filter(Boolean).map(esc).join(' · ') || 'Created ' + dFmt(iso(new Date(p.createdAt)))}</span></div>
       <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px"><div><span class="label muted">Spent</span><div class="amount num">${fmt(s)}</div></div><div><span class="label muted">In ${mName(now(), {month: 'long'})}</span><div class="amount num">${fmt(mth)}</div></div><div><span class="label muted">Entries</span><div class="amount num">${all.length}</div></div></div>
       ${p.notes ? `<p class="muted" style="white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere">${esc(p.notes)}</p>` : ''}
-      <div class="actions no-print" style="margin-top:14px"><button class="btn sm" data-act="project" data-id="${esc(p.id)}">${ic('pencil')}Edit</button><button class="btn sm" data-act="csv-project" data-id="${esc(p.id)}">${ic('download')}CSV</button><button class="btn sm" data-act="archive" data-id="${esc(p.id)}">${ic('archive')}${p.archived ? 'Unarchive' : 'Archive'}</button><button class="btn sm danger" data-act="delproject" data-id="${esc(p.id)}">${ic('trash-2')}Delete</button></div></section>
+      <div class="actions no-print" style="margin-top:14px"><button class="btn sm" data-act="project" data-id="${esc(p.id)}">${ic('pencil')}Edit</button><button class="btn sm" data-act="pdf" data-id="${esc(p.id)}">${ic('file-text')}Monthly PDF</button><button class="btn sm" data-act="csv-project" data-id="${esc(p.id)}">${ic('download')}CSV</button><button class="btn sm" data-act="archive" data-id="${esc(p.id)}">${ic('archive')}${p.archived ? 'Unarchive' : 'Archive'}</button><button class="btn sm danger" data-act="delproject" data-id="${esc(p.id)}">${ic('trash-2')}Delete</button></div></section>
+    ${p.archived ? '' : quickBar()}
     <section class="card" style="--m:4;--t:8;--d:8"><div class="head"><h2>Expenses</h2><span class="muted label">${all.length}</span></div>${all.length ? txGroups(all) : empty('receipt-text', 'No expenses in this project yet', addBtn())}</section>
     <section class="card" style="--m:4;--t:8;--d:4"><div class="head"><h2>By category</h2></div>${cats.length ? cats.map(([c, v]) => `<div style="margin-bottom:14px"><div class="label" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px"><span class="trunc">${esc(c)}</span><span class="num">${fmt(v)}</span></div><div class="prog"><i style="width:${v / s * 100}%"></i></div></div>`).join('') : '<p class="muted label">Nothing yet</p>'}</section></div>`;
 }
@@ -711,6 +754,8 @@ function route() { const [, s = 'home', id] = location.hash.split('/'); let i = 
 const swap = h => { try { history.replaceState(null, '', h); } catch { location.hash = h; } };
 const go = h => { if (location.hash === h) render(); else location.hash = h; };
 function render() {
+  readCats();
+  const af = document.activeElement, keep = af?.id === 'qa' ? [af.selectionStart, af.selectionEnd] : null;
   const r = route(), p = r.s === 'projects' && r.id && proj(r.id);
   const name = p ? p.name : NAV.find(n => n[0] === r.s)[1];
   document.title = r.s === 'home' ? 'Costline — Every rupee, every project' : `${name} — Costline`;
@@ -722,6 +767,8 @@ function render() {
   $('#top').innerHTML = r.s === 'home' ? '' : `${p ? `<a class="ibtn" href="#/projects" aria-label="All projects">${ic('arrow-left')}</a>` : ''}<div class="grow"><h1 class="trunc">${esc(name)}</h1></div>${r.s === 'projects' && !p ? `<button class="btn primary sm" data-act="project">${ic('plus')}New project</button>` : ''}${r.s === 'transactions' ? `<a class="ibtn only-m" href="#/calendar" aria-label="Calendar">${ic('calendar-days')}</a>` : ''}${tools()}`;
   $('#app').innerHTML = screens[r.s](r.id);
   if (r.s === 'transactions') paintList();
+  if (keep && $('#qa')) { $('#qa').focus({preventScroll: true}); $('#qa').setSelectionRange(...keep); }
+  paintQuick(); fillPhotos();
 }
 let lastScreen = route().s + (route().id || '');
 addEventListener('hashchange', () => { if ($('#dlg').open) $('#dlg').close(); const r = route(), k = r.s + (r.id || ''), y = scrollY; const stay = r.s === 'transactions' && lastScreen.startsWith('transactions') && innerWidth >= 1200; render(); scrollTo(0, stay ? y : 0); lastScreen = k; });
@@ -745,39 +792,63 @@ const num = (n, v, x = '') => `<input class="field" name="${n}" type="number" in
 
 function txForm(e, preset) {
   const edit = !!e, r = route(), last = acc(ls.get(ACC_KEY)) ? ls.get(ACC_KEY) : state.accounts[0].id;
-  e = e || {type: 'expense', amount: '', category: 'Material', date: today(), note: '', vendor: '', mode: acc(last)?.type === 'cash' ? 'Cash' : 'UPI', accountId: last, projectId: r.s === 'projects' && proj(r.id) ? r.id : null, ...preset};
+  e = e || {type: 'expense', amount: '', category: baseCat('Material') || miscCat(), date: today(), note: '', vendor: '', mode: acc(last)?.type === 'cash' ? 'Cash' : 'UPI', accountId: last, projectId: r.s === 'projects' && proj(r.id) ? r.id : null, ...preset};
   const A = state.accounts.map(a => [a.id, a.name]);
   sheet(edit ? 'Edit expense' : 'Add expense', `<form id="form"><input type="hidden" name="type" value="expense">
     ${F('Amount (₹)', num('amount', e.amount, 'min="0.01" required autofocus placeholder="0"').replace('class="field"', 'class="field bigamt"'))}
-    <div data-for="expense">${F('Category', `<select class="field" name="category">${opts([...new Set([...CATS.map(c => c[0]), e.category].filter(Boolean))].map(c => [c, c]), e.category || 'Misc')}</select>`)}</div>
+    <div data-for="expense">${F('Category', `<select class="field" name="category">${opts([...new Set([...cats.map(c => c.name), catOf(e)].filter(Boolean))].map(c => [c, c]), catOf(e) || miscCat())}</select>`)}</div>
     <div class="two">${F('<span id="accL">Account</span>', `<select class="field" name="accountId">${opts(A, accId(e))}</select>`)}<div data-for="transfer">${F('To account', `<select class="field" name="toAccountId">${opts(A, e.toAccountId || A.find(a => a[0] !== accId(e))?.[0])}</select>`)}</div>${F('Date', `<input class="field" name="date" type="date" required value="${esc(e.date)}">`)}</div>
     <div data-for="expense income">${F('Project', `<select class="field" name="projectId"><option value="">No project</option>${projOpts(e.projectId)}</select>`)}</div>
     ${F('Description', `<input class="field" name="note" maxlength="120" value="${esc(e.note)}" placeholder="e.g. 50 bags cement">`)}
     <div data-for="expense income">${F('Vendor / paid to', `<input class="field" name="vendor" maxlength="60" value="${esc(e.vendor)}">`)}</div>
     <div data-for="expense">${F('Payment mode', `<select class="field" name="mode">${opts(MODES.map(m => [m, m]), e.mode || 'UPI')}</select>`)}</div>
+    <div class="f"><span>Receipt photos</span><div class="photos" id="pics"></div></div>
     <label class="check"><input type="checkbox" name="pending" ${pending(e) ? 'checked' : ''}>Pending, not cleared yet</label><label class="check"><input type="checkbox" name="repeat" ${e.recurringId ? 'checked' : ''}>Repeats every month</label>
     <p class="cap neg" id="err" role="alert"></p>${foot(edit ? 'Save' : 'Add', edit)}</form>`);
   const f = $('#form'), sync = () => { const t = f.type.value; f.querySelectorAll('[data-for]').forEach(d => d.hidden = !d.dataset.for.split(' ').includes(t)); $('#accL').textContent = t === 'transfer' ? 'From account' : 'Account'; };
   f.querySelectorAll('[name=type]').forEach(x => x.onchange = sync); sync();
   f.accountId.onchange = () => { const t = acc(f.accountId.value)?.type; f.mode.value = t === 'cash' ? 'Cash' : t === 'card' ? 'Card' : t === 'upi' ? 'UPI' : ['Cash', 'Card'].includes(f.mode.value) ? 'UPI' : f.mode.value; };
+  /* photos are stored only when the form is saved */
+  let pics = (e.receipts || []).map(id => ({id})), work = Promise.resolve();
+  const drawPics = () => { const box = $('#pics'); if (!box) return;
+    box.innerHTML = pics.map(x => `<span class="photo">${x.url ? `<img src="${x.url}" alt="Receipt photo">` : thumb(x.id)}<button type="button" class="rm" data-rm="${esc(x.id)}" aria-label="Remove photo">${ic('x')}</button></span>`).join('') + (pics.length < MAX_PHOTOS ? `<label class="photo add">${ic('camera')}<input type="file" accept="image/*" multiple aria-label="Add receipt photo"></label>` : '');
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { pics = pics.filter(x => x.id !== b.dataset.rm); drawPics(); });
+    const inp = box.querySelector('input'); if (inp) inp.onchange = () => { const files = [...inp.files]; work = work.then(async () => { for (const file of files) {
+      if (pics.length >= MAX_PHOTOS) { if ($('#pics') === box) $('#err').textContent = `Up to ${MAX_PHOTOS} photos per expense.`; break; }
+      try { const buf = await shrink(file); pics.push({id: uid(), buf, url: URL.createObjectURL(new Blob([buf], {type: 'image/jpeg'}))}); }
+      catch { if (f.isConnected) $('#err').textContent = `“${file.name}” could not be read as a photo.`; }
+      if (f.isConnected) drawPics(); } }); };
+    fillPhotos(); };
+  drawPics();
   if (!edit) f.amount.focus();
   if (edit) $('#del').onclick = () => { dlg.close(); delTx(e.id); };
-  onForm(d => {
+  let saving = false;
+  onForm(async d => {
     const t = d.type;
     if (t === 'transfer' && d.accountId === d.toAccountId) { $('#err').textContent = 'Choose two different accounts for a transfer.'; return; }
     const o = {type: t, amount: toP(d.amount) / 100, date: d.date, category: t === 'expense' ? d.category : '', mode: t === 'expense' ? d.mode : '', accountId: d.accountId, toAccountId: t === 'transfer' ? d.toAccountId : null, projectId: t === 'transfer' ? null : d.projectId || null, note: d.note.trim(), vendor: t === 'transfer' ? '' : d.vendor.trim(), status: d.pending ? 'pending' : 'cleared', recurringId: d.repeat ? e.recurringId || uid() : null, updatedAt: Date.now()};
-    if (!(o.amount > 0)) return;
+    if (!(o.amount > 0) || saving) return;
+    saving = true;
+    await work;
+    const fresh = pics.filter(x => x.buf);
+    try { for (const x of fresh) await photos.put({id: x.id, buf: x.buf, up: ''}); }
+    catch { saving = false; if (f.isConnected) $('#err').textContent = 'The photo could not be saved on this device. Remove it, or free some storage and try again.'; return; }
+    if (!f.isConnected || !dlg.open) { fresh.forEach(x => photos.del(x.id).catch(() => {})); return; }
+    o.receipts = pics.map(x => x.id);
+    if (edit) photos.drop((e.receipts || []).filter(id => !o.receipts.includes(id)));
     if (edit) {
       if (e.recurringId && !d.repeat) state.expenses.forEach(x => { if (x.recurringId === e.recurringId) { x.recurringId = null; x.updatedAt = Date.now(); } });
       Object.assign(state.expenses.find(x => x.id === e.id), o);
     } else state.expenses.push({id: uid(), createdAt: Date.now(), ...o});
     ls.set(ACC_KEY, o.accountId); dlg.close(); save();
+    if (fresh.length) photos.sync();
     toast(edit ? 'Expense updated' : 'Expense added');
   });
 }
 function delTx(id) {
   const e = state.expenses.find(x => x.id === id); if (!e) return;
   state.expenses = state.expenses.filter(x => x.id !== id); state.deleted.push(id);
+  photos.drop(e.receipts);
   if (route().id === id) swap('#/transactions');
   save();
   /* Undo restores under a new id, so the synced deletion of the old id cannot remove it again. */
@@ -813,9 +884,320 @@ function accountForm(a) {
   simpleForm('Account', 'accounts', a, a ? 'Edit account' : 'New account', F('Name', `<input class="field" name="name" required maxlength="40" value="${esc(a?.name)}" placeholder="e.g. Site petty cash">`) + `<div class="two">${F('Type', `<select class="field" name="type">${opts(Object.entries(ACC_TYPES).map(([k, v]) => [k, v[0]]), a?.type)}</select>`)}${F('Last 4 digits (optional)', `<input class="field" name="last4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="Only the last 4 digits" value="${esc(a?.last4)}">`)}</div>` + (used ? '<p class="cap muted">This account is in use or built in, so it cannot be deleted.</p>' : ''),
     d => ({name: d.name.trim(), type: d.type, last4: d.last4, opening: a?.opening || 0}), !used);
 }
+const CAT_ICONS = ['package','brick-wall','hard-hat','truck','wrench','receipt','plane','utensils','zap','house','shopping-cart','heart-pulse','users','smartphone','credit-card','landmark','settings','calendar','target','tag','camera','file-text'];
+function catForm(id) {
+  const c = id && (cats.find(x => x.id === id) || cats.find(x => 'base:' + x.base === id)), misc = c?.base === 'Misc';
+  if (id && !c) return;
+  sheet(c ? 'Edit category' : 'New category', `<form id="form">${F('Name', `<input class="field" name="name" required maxlength="30" value="${esc(c?.name)}" placeholder="e.g. Paint" autofocus>`)}
+    <div class="f"><span>Icon</span><div class="icons" role="radiogroup" aria-label="Icon">${CAT_ICONS.map(i => `<label><input type="radio" name="icon" value="${i}" aria-label="${i.replace(/-/g, ' ')}" ${i === (c?.icon || 'tag') ? 'checked' : ''}>${ic(i)}</label>`).join('')}</div></div>
+    ${c ? `<p class="cap muted">${misc ? 'Expenses with no clear category go here, so it can be renamed but not removed.' : 'Renaming updates every expense in this category. Removing it only takes it off the list: its expenses keep the name.'}</p>` : ''}
+    <p class="cap neg" id="err" role="alert"></p><div class="foot">${c && !misc ? '<button type="button" class="btn danger" id="del">Remove</button>' : ''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary">Save</button></div></form>`);
+  /* change an existing record, or make one for a built-in category that has not been edited before */
+  const put = o => {
+    const t = Date.now(), r = c?.id && state.categories.find(x => x.id === c.id);
+    if (r) Object.assign(r, o, {updatedAt: t}); else state.categories.push({id: uid(), createdAt: t, was: [], ...(c || {}), ...o, updatedAt: t});
+  };
+  if (c && !misc) $('#del').onclick = () => { put({hidden: true}); dlg.close(); if (filter.category === c.name) filter.category = ''; save(); toast('Category removed'); };
+  onForm(d => {
+    const name = d.name.trim().replace(/\s+/g, ' '), icon = d.icon || 'tag', low = name.toLowerCase(), t = Date.now();
+    if (!name) return;
+    if (cats.some(x => x !== c && x.name.toLowerCase() === low)) { $('#err').textContent = 'You already have a category with that name.'; return; }
+    /* the name is in use again, so it no longer stands for the category that once had it */
+    state.categories.forEach(x => { if (x.id !== c?.id && x.was?.some(n => n.toLowerCase() === low)) { x.was = x.was.filter(n => n.toLowerCase() !== low); x.updatedAt = t; } });
+    if (c && c.name !== name) {
+      state.expenses.forEach(e => { if (typ(e) === 'expense' && catOf(e) === c.name) { e.category = name; e.updatedAt = t; } });
+      if (filter.category === c.name) filter.category = name;
+      put({name, icon, was: [...new Set([...(c.was || []), c.name])].filter(n => n !== name)});
+    } else if (c) put({icon});
+    else {
+      const back = state.categories.find(x => x.hidden && !x.base && x.name.toLowerCase() === low);
+      if (back) Object.assign(back, {name, icon, hidden: false, updatedAt: t}); else put({name, icon});
+    }
+    dlg.close(); save(); toast('Category saved');
+  });
+}
 function budgetForm() {
   sheet('Monthly budgets', `<form id="form"><p class="muted label" style="margin-bottom:12px">Leave a category empty to skip it.</p><div class="two">${CATS.map(([c]) => F(c, num(c, budgetOf(c) / 100 || '', 'min="0"'))).join('')}</div>${foot('Save budgets')}</form>`);
   onForm(d => { CATS.forEach(([c]) => { const v = toP(d[c]) / 100, b = state.budgets.find(x => x.id === c); if (b ? b.amount === v : !v) return; if (b) { b.amount = v; b.updatedAt = Date.now(); } else state.budgets.push({id: c, amount: v, updatedAt: Date.now()}); }); dlg.close(); save(); toast('Budgets saved'); });
+}
+
+/* ---------------- quick add: "cement 4500 Site A" ---------------- */
+let quick = '';
+const KEYS = {
+  Material: 'cement sand brick bricks steel rebar rod rods tile tiles paint wood plywood timber concrete gravel aggregate pipe pipes glass marble granite putty primer nails screws hardware fabric aluminium saria balu rmc',
+  Labour: 'labour labor mazdoor majdoor mason mistri mistry wages wage worker workers carpenter plumber electrician painter helper welder contractor',
+  Transport: 'transport freight truck lorry tempo delivery courier loading unloading diesel petrol fuel porter',
+  Equipment: 'equipment tool tools drill machine crane jcb scaffolding mixer generator grinder ladder rental',
+  Services: 'service services consultant architect survey legal permit licence license insurance fee fees repair maintenance software subscription',
+  Travel: 'travel flight train taxi cab uber ola hotel bus auto toll parking ticket tickets',
+  Food: 'food lunch dinner breakfast tea chai coffee snacks meal meals swiggy zomato restaurant water',
+  Utilities: 'electricity bijli internet wifi broadband recharge phone mobile gas',
+  Housing: 'rent deposit', Shopping: 'shopping clothes amazon flipkart groceries grocery stationery', Health: 'medicine medicines doctor hospital medical pharmacy firstaid'
+};
+const MON = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' '), WD = 'sunday monday tuesday wednesday thursday friday saturday'.split(' ');
+const rx = t => t.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+const word = (t, f = 'iu') => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${t}(?![\\p{L}\\p{M}\\p{N}])`, f);
+function parseQuick(raw, here) {
+  let t = ' ' + raw.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/\s+/g, ' ') + ' ';
+  const cut = (re, fn) => { let hit = false; t = t.replace(re, (...a) => { if (fn(...a) === false) return a[0]; hit = true; return ' '; }); return hit; };
+  /* project: full name first (longest wins), then a word only one project has */
+  const live = state.projects.filter(p => !p.archived).sort((a, b) => b.name.length - a.name.length);
+  let project = null;
+  for (const p of live) if (p.name.trim().length > 1 && cut(word('(?:(?:for|at|in|on|to|project)\\s+)*' + rx(p.name)), () => {})) { project = p.id; break; }
+  if (!project) {
+    const ws = p => [...new Set((p.name + ' ' + (p.client || '')).toLowerCase().match(/[\p{L}\p{M}]{4,}/gu) || [])].filter(w => !['site', 'project', 'work', 'house', 'office', 'home'].includes(w));
+    const hit = live.filter(p => ws(p).some(w => word(rx(w)).test(t) && live.filter(q => ws(q).includes(w)).length === 1));
+    if (hit.length === 1) project = hit[0].id;
+  }
+  project ||= here || null;
+  /* date */
+  let date = today();
+  const day = (d, m, y) => { d = +d; m = +m; const yr = y ? (+y < 100 ? 2000 + +y : +y) : +today().slice(0, 4), mk = y => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; let v = mk(yr); if (m < 1 || m > 12 || d < 1 || d > +endOfM(v.slice(0, 7)).slice(8)) return false; if (!y && v > today()) v = mk(yr - 1); date = v; };
+  const mo = `(${MON.join('|')})[a-z]*`;
+  cut(word('(?:day before yesterday|parso|parson)'), () => { date = addDays(today(), -2); }) || cut(word('(?:yesterday|kal)'), () => { date = addDays(today(), -1); }) || cut(word('(?:today|aaj)'), () => {}) ||
+  cut(word(`(?:on\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\s+${mo}(?:\\s+(20\\d\\d))?`), (_, d, m, y) => day(d, MON.indexOf(m.toLowerCase()) + 1, y)) ||
+  cut(word(`(?:on\\s+)?${mo}\\s+(\\d{1,2})(?:st|nd|rd|th)?`), (_, m, d) => day(d, MON.indexOf(m.toLowerCase()) + 1)) ||
+  cut(word('(?:on\\s+)?(\\d{1,2})[/-](\\d{1,2})[/-](\\d{4}|\\d\\d)'), (_, d, m, y) => day(d, m, y)) || cut(word('on\\s+(\\d{1,2})[/-](\\d{1,2})'), (_, d, m) => day(d, m)) ||
+  cut(word(`(?:on\\s+|last\\s+)+(${WD.join('|')})`), (_, w) => { date = addDays(today(), -((new Date().getDay() - WD.indexOf(w.toLowerCase()) + 7) % 7 || 7)); });
+  /* payment mode */
+  let mode = '';
+  for (const [m, w] of [['UPI', '(?:upi|gpay|google pay|phonepe|phone pe|paytm|bhim)'], ['Bank transfer', '(?:bank transfer|neft|rtgs|imps)'], ['Cheque', 'cheque'], ['Cash', 'cash'], ['Card', '(?:credit card|debit card)']])
+    if (cut(word(`(?:(?:by|via|in|through|using)\\s+)?${w}`), () => {})) { mode = m; break; }
+  if (!mode && cut(/\s(?:(?:by|via|with|on|using)\s+card(?=\s)|card\s*$)/i, () => {})) mode = 'Card';
+  /* amount: a marked number (₹, rs, k, lakh) wins, then the largest number that is not a quantity */
+  const mul = {k: 1e3, thousand: 1e3, hazar: 1e3, hazaar: 1e3, lakh: 1e5, lakhs: 1e5, lac: 1e5, lacs: 1e5, crore: 1e7, crores: 1e7, cr: 1e7}, found = [];
+  const unit = /^\s*(?:bags?|kgs?|kilos?|pcs|pieces?|nos?|units?|tons?|tonnes?|lit(?:re|er)s?|ltrs?|ft|feet|sq|sqft|m|mm|cm|met(?:re|er)s?|inch(?:es)?|hours?|hrs?|days?|weeks?|box(?:es)?|sheets?|rolls?|trips?|people|persons?|workers?|labou?rs?|men|x|%)(?![\p{L}\p{N}])/iu;
+  for (const m of t.matchAll(/(₹\s*|(?<![\p{L}])(?:rs\.?|inr|rupees)\s*)?(?<![\p{L}\p{N}.,/-])(\d[\d,]*(?:\.\d{1,2})?)(?:\s*(k|thousand|hazaa?r|lakhs?|lacs?|crores?|cr)(?![\p{L}\p{N}]))?(\s*(?:\/-|rupees|rupaye|rs\.?|inr)(?![\p{L}\p{N}]|\s*\d))?(?![\p{L}\p{N}/.]*[\p{L}\p{N}])/giu)) {
+    const v = Number(m[2].replace(/,/g, '')) * (mul[m[3]?.toLowerCase()] || 1), sure = !!(m[1] || m[3] || m[4]);
+    if (v > 0 && (sure || !unit.test(t.slice(m.index + m[0].length)))) found.push({v, sure, i: m.index, n: m[0].length});
+  }
+  const a = found.sort((x, y) => y.sure - x.sure || y.v - x.v)[0];
+  if (a) t = t.slice(0, a.i) + ' ' + t.slice(a.i + a.n);
+  /* paid to someone */
+  let vendor = '';
+  if (word('(?:paid|pay|gave|given)').test(t)) { cut(/\sto\s+([\p{L}\p{M}][\p{L}\p{M}.' ]*?)(?=\s+(?:for|at|on|in)\s|\s*$)/iu, (_, v) => { vendor = v.trim().slice(0, 60); }); cut(word('(?:i\\s+)?(?:paid|pay|gave|given)'), () => {}); }
+  let note = t.replace(/\s+([,.;])/g, '$1').replace(/\s+/g, ' ').trim(), n;
+  do { n = note; note = note.replace(/^(?:for|at|in|on|to|of|and|spent|add|by|[,.;:-])(?:\s+|$)/i, '').replace(/(?:^|\s+)(?:for|at|in|on|to|of|and|by)$/i, '').replace(/[\s,.;:-]+$/, '').trim(); } while (n !== note);
+  /* category: same description before, then a category name, then known words, then a similar earlier expense */
+  const low = note.toLowerCase(), past = sortTx(exps()), ok = c => cats.some(x => x.name === c) && c, ws = low.match(/[\p{L}\p{M}]{3,}/gu) || [];
+  const same = low && past.find(e => (e.note || '').toLowerCase() === low);
+  let category = (same && ok(catOf(same))) || cats.find(c => word(rx(c.name)).test(note))?.name;
+  if (!category) for (const w of ws) { const b = Object.keys(KEYS).find(k => KEYS[k].split(' ').includes(w)); if (b && baseCat(b)) { category = baseCat(b); break; } }
+  if (!category) { const near = past.find(e => ws.some(w => w.length > 3 && word(rx(w)).test(e.note || ''))); category = near && ok(catOf(near)); }
+  category ||= miscCat();
+  if (low === category.toLowerCase()) note = '';
+  /* account that fits the payment mode */
+  const last = acc(ls.get(ACC_KEY)) || state.accounts[0], kind = {Cash: ['cash'], Card: ['card'], UPI: ['upi', 'bank']}[mode] || ['bank'];
+  const from = !mode || kind.includes(last.type) ? last : kind.map(k => state.accounts.find(x => x.type === k)).find(Boolean) || state.accounts.find(x => x.type !== 'cash') || last;
+  mode ||= {cash: 'Cash', card: 'Card'}[from.type] || 'UPI';
+  return {amount: a ? toP(a.v) / 100 : 0, category, date, note: (note.charAt(0).toUpperCase() + note.slice(1)).slice(0, 120), vendor, mode, accountId: from.id, projectId: project};
+}
+const hereP = () => { const r = route(); return r.s === 'projects' && proj(r.id) ? r.id : null; };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const quickBar = () => `<section class="card quick no-print"><form id="quick"><input class="field" id="qa" autocomplete="off" enterkeyhint="done" maxlength="200" aria-label="Quick add an expense" placeholder="cement 4500 ${esc(hereP() ? 'yesterday' : state.projects.find(p => !p.archived)?.name || 'yesterday')}" value="${esc(quick)}">${SR ? `<button type="button" class="btn mic ${rec ? 'on' : ''}" data-act="mic" aria-label="Speak an expense">${ic('mic')}</button>` : ''}<button class="btn primary">Add</button></form><div class="out" id="qout" aria-live="polite"></div></section>`;
+function paintQuick() {
+  const o = $('#qout'); if (!o) return;
+  if (rec && !quick) { o.innerHTML = '<span class="cap muted">Listening… say what, how much and which project</span>'; return; }
+  if (!quick.trim()) { o.innerHTML = '<span class="cap muted">Type what, how much and which project. You see how it is read before you add it.</span>'; return; }
+  const q = parseQuick(quick, hereP()), c = (i, x) => `<span class="chip">${ic(i)}<span class="trunc">${esc(x)}</span></span>`;
+  o.innerHTML = (q.amount ? c('wallet', fmt(toP(q.amount))) : '<span class="chip warn">Add an amount</span>') + c(catIcon[q.category] || 'package', q.category) + c('folder-kanban', proj(q.projectId)?.name || 'No project') + c('calendar-days', q.date === today() ? 'Today' : dFmt(q.date)) + c('credit-card', q.mode) + (q.note ? c('pencil', q.note) : '') + (q.vendor ? c('users', q.vendor) : '');
+}
+function addQuick() {
+  const q = parseQuick(quick, hereP());
+  if (!quick.trim()) { $('#qa').focus(); return; }
+  if (!q.amount) { toast('Add an amount, for example 4500'); $('#qa').focus(); return; }
+  const e = {id: uid(), createdAt: Date.now(), type: 'expense', toAccountId: null, status: 'cleared', recurringId: null, ...q, updatedAt: Date.now()};
+  rec?.abort(); rec = null; quick = ''; $('#qa').value = '';
+  state.expenses.push(e); save(); toast(`${fmt(paise(e))} added to ${proj(e.projectId)?.name || catOf(e)}`, 'Edit', () => txForm(state.expenses.find(x => x.id === e.id)));
+}
+let rec = null;
+function listen() {
+  if (rec) { rec.stop(); return; }
+  const r = new SR(), done = () => { if (rec !== r) return; rec = null; $('.mic')?.classList.remove('on'); paintQuick(); };
+  r.lang = 'en-IN'; r.interimResults = true;
+  r.onresult = e => { if (rec !== r) return; quick = [...e.results].map(x => x[0].transcript).join(' ').slice(0, 200); if ($('#qa')) $('#qa').value = quick; paintQuick(); };
+  r.onerror = e => { done(); if (e.error !== 'aborted') toast(['not-allowed', 'service-not-allowed'].includes(e.error) ? 'Allow the microphone for this site, or type instead' : e.error === 'no-speech' ? 'Nothing heard. Try again' : 'Voice entry is not available right now. Type instead'); };
+  r.onend = done;
+  try { r.start(); } catch { toast('Voice entry is not available right now. Type instead'); return; }
+  rec = r; quick = ''; if ($('#qa')) $('#qa').value = ''; $('.mic')?.classList.add('on'); paintQuick();
+}
+document.addEventListener('input', e => { if (e.target.id === 'qa') { quick = e.target.value; paintQuick(); } });
+document.addEventListener('submit', e => { if (e.target.id === 'quick') { e.preventDefault(); addQuick(); } });
+
+/* ---------------- receipt photos ----------------
+   Expenses hold only photo ids. Photos live in IndexedDB on this device and, when signed in, one Firestore document each
+   (users/<uid>/receipts/<id>), so they do not count towards the 1 MB limit of the main document. */
+const MAX_PHOTOS = 4, TRASH = 'pet.photoTrash';
+const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), {code: 'unavailable'})), ms))]);
+const photos = {
+  dbp: null, urls: new Map(), busy: false, again: false, warned: false,
+  db() {
+    return this.dbp ||= new Promise((ok, no) => { const r = indexedDB.open('costline', 1); r.onupgradeneeded = () => r.result.createObjectStore('receipts', {keyPath: 'id'}); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }).catch(e => { this.dbp = null; throw e; });
+  },
+  async run(mode, fn) { const d = await this.db(); return new Promise((ok, no) => { const t = d.transaction('receipts', mode), q = fn(t.objectStore('receipts')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); },
+  put(r) { return this.run('readwrite', s => s.put(r)); },
+  local(id) { return this.run('readonly', s => s.get(id)); },
+  all() { return this.run('readonly', s => s.getAll()); },
+  del(id) { const u = this.urls.get(id); if (u) { URL.revokeObjectURL(u); this.urls.delete(id); } return this.run('readwrite', s => s.delete(id)); },
+  used: () => new Set(state.expenses.flatMap(e => e.receipts || [])),
+  ref(id) { return cloud.fb.fs.doc(cloud.fb.db, 'users', cloud.user.uid, 'receipts', id); },
+  async bytes(id) {
+    const l = await this.local(id).catch(() => null); if (l) return l.buf;
+    if (!cloud.user || !navigator.onLine) return null;
+    const s = await within(cloud.fb.fs.getDoc(this.ref(id)), 30000); if (!s.exists()) return null;
+    const buf = s.data().img.toUint8Array().slice().buffer;
+    await this.put({id, buf, up: cloud.user.uid}).catch(() => {});
+    return buf;
+  },
+  async url(id) {
+    if (this.urls.has(id)) return this.urls.get(id);
+    const b = await this.bytes(id); if (!b) return null;
+    if (!this.urls.has(id)) this.urls.set(id, URL.createObjectURL(new Blob([b], {type: 'image/jpeg'})));
+    return this.urls.get(id);
+  },
+  /* removed photos wait a few seconds, so Undo can bring the expense back with its photos */
+  drop(ids) { if (!ids?.length) return; ls.set(TRASH, JSON.stringify([...this.trash(), ...ids.map(id => ({id, t: Date.now()}))])); setTimeout(() => this.sync(), 11000); },
+  trash() { try { return JSON.parse(ls.get(TRASH)) || []; } catch { return []; } },
+  async sync() {
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    const who = cloud.user?.uid, on = who && navigator.onLine, same = () => cloud.user?.uid === who;
+    try {
+      for (const x of this.trash()) {
+        if (Date.now() - x.t < 10000) continue;
+        let gone = this.used().has(x.id);
+        if (!gone) { await this.del(x.id); if (on && same()) { await within(cloud.fb.fs.deleteDoc(this.ref(x.id)), 30000); gone = true; } }
+        if (gone) ls.set(TRASH, JSON.stringify(this.trash().filter(y => y.id !== x.id)));
+      }
+      if (on) for (const r of await this.all()) {
+        if (r.up === who || !this.used().has(r.id)) continue;
+        if (!same()) break;
+        await within(cloud.fb.fs.setDoc(this.ref(r.id), {img: cloud.fb.fs.Bytes.fromUint8Array(new Uint8Array(r.buf)), createdAt: Date.now()}), 60000);
+        await this.put({...r, up: who});
+      }
+    } catch (err) {
+      console.warn('Receipt photo sync', err);
+      if (err?.code === 'permission-denied' && !this.warned) { this.warned = true; toast('Receipt photos cannot sync: check the Firestore rules in the README. They are saved on this device.'); }
+    }
+    this.busy = false;
+    if (this.again) { this.again = false; this.sync(); }
+  }
+};
+/* shrink to a readable JPEG of about 300 KB */
+async function shrink(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    let side = 1600, q = .75, blob;
+    for (let i = 0; i < 7; i++) {
+      const k = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', q)); c.width = 0;
+      if (blob && blob.size <= 350000) break;
+      if (q > .55) q -= .1; else side = Math.round(side * .8);
+    }
+    if (!blob || blob.size > 900000) throw new Error('size');
+    return await blob.arrayBuffer();
+  } finally { URL.revokeObjectURL(u); }
+}
+function fillPhotos() {
+  document.querySelectorAll('img[data-r]:not([src])').forEach(async im => {
+    const u = await photos.url(im.dataset.r).catch(() => null), n = im.nextElementSibling;
+    if (u) { im.src = u; if (n?.matches('.wait')) n.remove(); } else if (n?.matches('.wait')) n.textContent = cloud.user && navigator.onLine ? 'Not uploaded yet' : 'Sign in or go online';
+  });
+}
+const thumb = (id, inner = '') => `<img data-r="${esc(id)}" alt="Receipt photo"><span class="wait">Loading…</span>${inner}`;
+async function photoSheet(id) {
+  sheet('Receipt', `<img class="big-photo" data-r="${esc(id)}" alt="Receipt photo"><span class="wait label muted">Loading…</span><div class="foot"><button class="btn" id="psave">${ic('download')}Save photo</button><button class="btn primary" data-act="close">Close</button></div>`);
+  fillPhotos();
+  $('#psave').onclick = async () => { const b = await photos.bytes(id).catch(() => null); if (b) download(`receipt-${id}.jpg`, b, 'image/jpeg'); else toast('This photo is not on this device'); };
+}
+const b64 = async buf => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(new Blob([buf])); });
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)).buffer;
+
+/* ---------------- monthly PDF for a project ----------------
+   Pages are drawn on a canvas and stored as images, so ₹ and any script look right without extra font files. */
+function pdfFile(pages) {
+  const enc = new TextEncoder(), parts = [], at = []; let len = 0;
+  const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }, obj = (n, f) => { at[n] = len; add(`${n} 0 obj\n`); f(); add('\nendobj\n'); };
+  add('%PDF-1.4\n');
+  obj(1, () => add('<</Type/Catalog/Pages 2 0 R>>')); obj(2, () => add(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>`));
+  pages.forEach((p, i) => { const n = 3 + i * 3, c = 'q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n, () => add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n + 2} 0 R>>>>/Contents ${n + 1} 0 R>>`));
+    obj(n + 1, () => add(`<</Length ${c.length}>>stream\n${c}\nendstream`));
+    obj(n + 2, () => { add(`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.b.length}>>stream\n`); add(p.b); add('\nendstream'); }); });
+  const x = len, n = 3 + pages.length * 3;
+  add(`xref\n0 ${n}\n0000000000 65535 f \n${at.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts, {type: 'application/pdf'});
+}
+async function projectPDF(p, ym, o) {
+  const W = 595, H = 842, M = 44, S = 2.6, INK = '#14160F', MUT = '#5F6368', LINE = '#DDE0E4', fam = "'Plus Jakarta Sans',system-ui,sans-serif";
+  await Promise.all([400, 600, 700].map(w => document.fonts.load(`${w} 12px 'Plus Jakarta Sans'`, 'A₹'))).catch(() => {});
+  const all = exps().filter(e => e.projectId === p.id), list = all.filter(e => e.date.startsWith(ym)).sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+  const tot = total(list), upto = total(all.filter(e => e.date <= endOfM(ym))), by = byCat(list), pend = total(list.filter(pending)), pages = [];
+  const month = mName(ym, {month: 'long', year: 'numeric'}), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(W * S); c.height = Math.round(H * S);
+  let y = 0, open = false;
+  const font = (z, w = 400) => { x.font = `${w} ${z}px ${fam}`; };
+  const fit = (t, w) => { t = String(t); if (x.measureText(t).width <= w) return t; const g = [...t]; while (g.length && x.measureText(g.join('') + '…').width > w) g.pop(); return g.join('') + '…'; };
+  const text = (t, px, py, {z = 9.5, w = 400, col = INK, al = 'left', max = 999} = {}) => { font(z, w); x.fillStyle = col; x.textAlign = al; x.fillText(fit(t, max), px, py); };
+  const rule = py => { x.fillStyle = LINE; x.fillRect(M, py, W - 2 * M, .7); };
+  const close = async () => { if (!open) return; text(`${p.name} · ${month}`, M, H - 26, {z: 8, col: MUT, max: 380}); text(`Page ${pages.length + 1}`, W - M, H - 26, {z: 8, col: MUT, al: 'right'});
+    const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .88)); pages.push({w: c.width, h: c.height, b: new Uint8Array(await b.arrayBuffer())}); open = false; };
+  const page = async () => { await close(); x.setTransform(S, 0, 0, S, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); y = M; open = true; };
+  await page();
+  x.fillStyle = p.color || INK; x.fillRect(0, 0, W, 8);
+  y = 58; if (o.by) { text(o.by, M, y, {z: 11, w: 700, max: 300}); y += 24; }
+  text('Monthly expense summary', M, y, {z: 10, col: MUT}); y += 26;
+  text(p.name, M, y, {z: 22, w: 700, max: W - 2 * M - 130}); text(month, W - M, y, {z: 13, w: 600, al: 'right'}); y += 17;
+  if (p.client) text(p.client, M, y, {z: 10, col: MUT, max: 300}); text('Prepared ' + dFmt(today()), W - M, y, {z: 9, col: MUT, al: 'right'}); y += 18;
+  const box = (W - 2 * M - 20) / 3;
+  [[`Spent in ${mName(ym)}`, fmt(tot)], [`Project total to ${dFmt(ym === now() ? today() : endOfM(ym), {day: 'numeric', month: 'short', year: 'numeric'})}`, fmt(ym === now() ? total(all.filter(e => e.date <= today())) : upto)], ['Expenses', String(list.length)]].forEach(([l, v], i) => { const bx = M + i * (box + 10); x.fillStyle = '#F3F4F6'; x.beginPath(); x.roundRect(bx, y, box, 56, 8); x.fill(); text(l, bx + 12, y + 20, {z: 8.5, col: MUT, max: box - 20}); text(v, bx + 12, y + 41, {z: 15, w: 700, max: box - 20}); });
+  y += 84;
+  text('By category', M, y, {z: 12, w: 700}); y += 18;
+  for (const [n, v] of by) { if (y > H - 70) { await page(); y += 14; } text(n, M, y, {max: 130}); x.fillStyle = '#E9EBEE'; x.fillRect(M + 140, y - 7, 220, 7); x.fillStyle = p.color || INK; x.fillRect(M + 140, y - 7, 220 * v / tot, 7); text((v / tot * 100).toFixed(0) + '%', M + 398, y, {col: MUT, al: 'right'}); text(fmt(v), W - M, y, {w: 600, al: 'right'}); y += 18; }
+  y += 16;
+  const nums = new Map(); let k = 0; if (o.photos) list.forEach(e => (e.receipts || []).forEach(id => nums.set(id, ++k)));
+  const head = () => { text('Date', M, y, {z: 8.5, w: 600, col: MUT}); text('Description', M + 58, y, {z: 8.5, w: 600, col: MUT}); text('Category', M + 300, y, {z: 8.5, w: 600, col: MUT}); text('Amount', W - M, y, {z: 8.5, w: 600, col: MUT, al: 'right'}); y += 7; rule(y); y += 15; };
+  if (y > H - 130) { await page(); y += 14; }
+  text('Expenses', M, y, {z: 12, w: 700}); y += 20; head();
+  for (const e of list) {
+    const sub = [o.vendors && e.vendor && e.note && e.vendor, pending(e) && 'Pending', o.photos && e.receipts?.length && 'Receipt ' + e.receipts.map(i => nums.get(i)).join(', ')].filter(Boolean).join(' · ');
+    if (y + (sub ? 12 : 0) > H - 56) { await page(); y += 14; head(); }
+    text(dFmt(e.date, {day: 'numeric', month: 'short'}), M, y, {col: MUT}); text(e.note || (o.vendors && e.vendor) || catOf(e), M + 58, y, {max: 232}); text(catOf(e), M + 300, y, {max: 105}); text(fmt(paise(e)), W - M, y, {w: 600, al: 'right'});
+    if (sub) { y += 11; text(sub, M + 58, y, {z: 8, col: MUT, max: 340}); }
+    y += 8; rule(y); y += 14;
+  }
+  if (y > H - 76) { await page(); y += 14; }
+  text('Total', M + 300, y + 4, {z: 11, w: 700}); text(fmt(tot), W - M, y + 4, {z: 12, w: 700, al: 'right'}); if (pend) text(`Includes ${fmt(pend)} pending`, W - M, y + 19, {z: 8, col: MUT, al: 'right'});
+  let missing = 0;
+  if (o.photos) for (const e of list) for (const id of e.receipts || []) {
+    const u = await photos.url(id).catch(() => null), im = new Image();
+    try { if (!u) throw 0; im.src = u; await im.decode(); } catch { missing++; continue; }
+    await page(); text(`Receipt ${nums.get(id)}`, M, y + 10, {z: 12, w: 700}); text(`${dFmt(e.date)} · ${e.note || catOf(e)} · ${fmt(paise(e))}`, M, y + 26, {col: MUT, max: W - 2 * M});
+    const f = Math.min((W - 2 * M) / im.naturalWidth, (H - M - 130) / im.naturalHeight), w = im.naturalWidth * f; x.drawImage(im, (W - w) / 2, y + 42, w, im.naturalHeight * f);
+  }
+  await close(); c.width = 0;
+  return {blob: pdfFile(pages), pages: pages.length, missing};
+}
+function pdfForm(id) {
+  const p = proj(id), ms = [...new Set(exps().filter(e => e.projectId === id).map(e => e.date.slice(0, 7)))].sort().reverse();
+  if (!ms.length) { toast('Add an expense to this project first'); return; }
+  sheet('Monthly PDF', `<form id="form"><p class="label muted" style="margin-bottom:14px">${esc(p.name)}${p.client ? ', ' + esc(p.client) : ''}</p>${F('Month', `<select class="field" name="ym">${opts(ms.map(m => [m, mName(m, {month: 'long', year: 'numeric'})]), ms.includes(now()) ? now() : ms[0])}</select>`)}
+    ${F('Your business name (optional)', `<input class="field" name="by" maxlength="60" value="${esc(ls.get('pet.business'))}">`)}
+    <label class="check"><input type="checkbox" name="vendors">Show vendor names</label><label class="check"><input type="checkbox" name="photos">Add receipt photos at the end</label>
+    <p class="cap neg" id="err" role="alert"></p><div class="foot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary" id="mk">Create PDF</button></div></form>`);
+  onForm(async d => {
+    const b = $('#mk'); b.disabled = true; b.textContent = 'Creating…'; ls.set('pet.business', d.by.trim());
+    try {
+      const r = await projectPDF(p, d.ym, {by: d.by.trim(), vendors: !!d.vendors, photos: !!d.photos});
+      if (!b.isConnected || !dlg.open) return;
+      const name = `${p.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project'}-${d.ym}.pdf`, file = new File([r.blob], name, {type: 'application/pdf'}), can = !!navigator.canShare?.({files: [file]});
+      sheet('PDF ready', `<p style="overflow-wrap:anywhere"><b>${esc(name)}</b></p><p class="label muted">${r.pages} page${r.pages === 1 ? '' : 's'}, ${r.blob.size > 1e6 ? (r.blob.size / 1e6).toFixed(1) + ' MB' : Math.round(r.blob.size / 1e3) + ' KB'}</p>${r.missing ? `<p class="label neg" style="margin-top:8px">${r.missing} receipt photo${r.missing === 1 ? ' is' : 's are'} missing: not on this device and could not be fetched.</p>` : ''}<div class="foot"><button class="btn ${can ? '' : 'primary'}" id="dl">${ic('download')}Download</button>${can ? `<button class="btn primary" id="sh">Share</button>` : ''}</div>`);
+      $('#dl').onclick = () => download(name, r.blob, 'application/pdf');
+      if (can) $('#sh').onclick = () => navigator.share({files: [file], title: name}).catch(e => { if (e.name !== 'AbortError') toast('Sharing did not work. Use Download'); });
+    } catch (e) { console.error(e); if (b.isConnected) { b.disabled = false; b.textContent = 'Create PDF'; $('#err').textContent = 'The PDF could not be created. Try again without photos.'; } }
+  });
 }
 
 /* ---------------- actions ---------------- */
@@ -826,8 +1208,8 @@ function toast(m, act, fn) {
 }
 function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 function exportCSV(list, name) {
-  const rows = [['Project', 'Date', 'Category', 'Description', 'Vendor', 'Payment mode', 'Amount (INR)', 'Account', 'Status']];
-  [...list].sort((a, b) => a.date.localeCompare(b.date)).forEach(e => rows.push([proj(e.projectId)?.name, e.date, e.category, e.note, e.vendor, e.mode, e.amount, acc(accId(e))?.name, pending(e) ? 'pending' : 'cleared']));
+  const rows = [['Project', 'Date', 'Category', 'Description', 'Vendor', 'Payment mode', 'Amount (INR)', 'Account', 'Status', 'Receipt photos']];
+  [...list].sort((a, b) => a.date.localeCompare(b.date)).forEach(e => rows.push([proj(e.projectId)?.name, e.date, catOf(e), e.note, e.vendor, e.mode, e.amount, acc(accId(e))?.name, pending(e) ? 'pending' : 'cleared', e.receipts?.length || 0]));
   download(`costline-${name.replace(/[^\w-]+/g, '_')}-${today()}.csv`, '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv');
 }
 const curTheme = () => document.documentElement.dataset.theme;
@@ -837,10 +1219,11 @@ addEventListener('beforeprint', () => { before = curTheme(); applyTheme('forestR
 addEventListener('afterprint', () => applyTheme(before, false));
 
 const acts = {
-  close: () => dlg.close(), add: () => txForm(), project: id => projectForm(id && proj(id)), goal: id => goalForm(state.goals.find(g => g.id === id)), account: id => accountForm(acc(id)), budgets: budgetForm,
+  close: () => dlg.close(), add: () => txForm(), project: id => projectForm(id && proj(id)), goal: id => goalForm(state.goals.find(g => g.id === id)), account: id => accountForm(acc(id)), budgets: budgetForm, cat: id => catForm(id),
+  photo: id => photoSheet(id), pdf: id => pdfForm(id), mic: () => listen(),
   edit: id => txForm(state.expenses.find(e => e.id === id)), del: delTx,
   clearit: id => { Object.assign(state.expenses.find(e => e.id === id), {status: 'cleared', updatedAt: Date.now()}); save(); toast('Marked cleared'); },
-  repeat: (id, el) => { const {id: _, createdAt, updatedAt, ...e} = state.expenses.find(x => x.id === id); txForm(null, {...e, accountId: accId(e), date: el.dataset.due, status: 'cleared'}); },
+  repeat: (id, el) => { const {id: _, createdAt, updatedAt, receipts, ...e} = state.expenses.find(x => x.id === id); txForm(null, {...e, accountId: accId(e), date: el.dataset.due, status: 'cleared'}); },
   seecat: id => { filter = {...F0, category: id, period: 'this'}; go('#/transactions'); },
   calm: id => { calM = addM(calM, +id); calDay = calM === now() ? today() : calM + '-01'; render(); $(`[data-act=calm][data-id="${id}"]`).focus(); },
   calday: id => { const y = scrollY; calDay = id; render(); scrollTo(0, y); $(`[data-act=calday][data-id="${id}"]`).focus({preventScroll: true}); },
@@ -851,13 +1234,19 @@ const acts = {
   clearclose: () => { dlg.close(); acts.clear(); },
   menu: () => sheet('More', NAV.filter(n => ['projects', 'settings'].includes(n[0])).map(([id, l, i]) => `<a class="line" style="text-decoration:none;color:inherit" href="#/${id}"><span class="ico">${ic(i)}</span><b class="mid" style="font-weight:600">${l}</b>${ic('chevron-right')}</a>`).join('')),
   archive: id => { const p = proj(id); p.archived = !p.archived; p.updatedAt = Date.now(); save(); toast(p.archived ? 'Project archived' : 'Project restored'); },
-  delproject: id => { const p = proj(id), l = state.expenses.filter(e => e.projectId === id); ask('Delete project?', `“${p.name}” and its ${l.length} transaction${l.length === 1 ? '' : 's'} will be deleted. This cannot be undone.`, 'Delete project', () => { state.deleted.push(id, ...l.map(e => e.id)); state.projects = state.projects.filter(x => x.id !== id); state.expenses = state.expenses.filter(e => e.projectId !== id); if (filter.project === id) filter.project = ''; if (report.project === id) report.project = ''; swap('#/projects'); save(); toast('Project deleted'); }); },
+  delproject: id => { const p = proj(id), l = state.expenses.filter(e => e.projectId === id); ask('Delete project?', `“${p.name}” and its ${l.length} transaction${l.length === 1 ? '' : 's'} will be deleted. This cannot be undone.`, 'Delete project', () => { photos.drop(l.flatMap(e => e.receipts || [])); state.deleted.push(id, ...l.map(e => e.id)); state.projects = state.projects.filter(x => x.id !== id); state.expenses = state.expenses.filter(e => e.projectId !== id); if (filter.project === id) filter.project = ''; if (report.project === id) report.project = ''; swap('#/projects'); save(); toast('Project deleted'); }); },
   theme: id => { applyTheme(id); render(); },
   install: async () => { const e = installEvt; if (!e) return; installEvt = null; await e.prompt(); await e.userChoice; refreshInstall(); },
   csv: () => exportCSV(exps(), 'all'), 'csv-project': id => exportCSV(exps().filter(e => e.projectId === id), proj(id).name),
   'csv-report': () => exportCSV(inRange(exps(), range(report.period)).filter(e => !report.project || e.projectId === report.project), 'report-' + report.period), print: () => window.print(),
-  export: () => download(`expense-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json'), import: () => $('#fileIn').click(), auth: () => cloud.toggle(),
-  wipe: () => ask('Clear data on this device?', 'All projects and transactions in this browser will be removed. Export a backup first. Cloud data is not deleted.', 'Clear data', () => { try { localStorage.removeItem(KEY); } catch {} state = blank(); filter = {...F0}; render(); toast('Local data cleared'); })
+  export: async () => {
+    const used = photos.used(), have = {};
+    try { for (const r of await photos.all()) if (used.has(r.id)) have[r.id] = await b64(r.buf); } catch (e) { console.error(e); toast('Photos could not be read, so this backup has none'); }
+    const n = used.size - Object.keys(have).length;
+    download(`expense-backup-${today()}.json`, JSON.stringify({...state, receiptFiles: have}), 'application/json');
+    if (n) toast(`Backup saved. ${n} photo${n === 1 ? ' is' : 's are'} not on this device, so not included`);
+  }, import: () => $('#fileIn').click(), auth: () => cloud.toggle(),
+  wipe: () => ask('Clear data on this device?', 'All projects and transactions in this browser will be removed. Export a backup first. Cloud data is not deleted.', 'Clear data', () => { try { localStorage.removeItem(KEY); } catch {} photos.run('readwrite', s => s.clear()).catch(() => {}); photos.urls.clear(); state = blank(); filter = {...F0}; render(); toast('Local data cleared'); })
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) { acts[b.dataset.act](b.dataset.id, b); return; }
   const a = e.target.closest('a[href^="#/"]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); if (dlg.open) dlg.close(); go(a.getAttribute('href')); } });
@@ -866,7 +1255,10 @@ document.addEventListener('input', e => { if (e.target.id === 'q') { filter.q = 
 $('#fileIn').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   let d; try { d = JSON.parse(await f.text()); if (!Array.isArray(d.projects) || !Array.isArray(d.expenses)) throw 0; } catch { toast('That file is not a Costline backup'); return; }
-  const done = s => { state = s; if (dlg.open) dlg.close(); save(); toast(`Restored ${d.projects.length} projects, ${d.expenses.length} transactions`); };
+  const files = d.receiptFiles || {}; delete d.receiptFiles;
+  const done = async s => {
+    try { const have = new Set((await photos.all()).map(r => r.id)); for (const [id, t] of Object.entries(files)) if (!have.has(id)) await photos.put({id, buf: unb64(t), up: ''}); } catch (err) { console.error(err); toast('Some receipt photos could not be restored'); }
+    state = s; setTimeout(() => photos.sync(), 2000); if (dlg.open) dlg.close(); save(); toast(`Restored ${d.projects.length} projects, ${d.expenses.length} transactions`); };
   if (!state.projects.length && !state.expenses.length) return done(shape(d));
   sheet('Restore backup', `<p class="muted">The file has ${d.projects.length} projects and ${d.expenses.length} transactions. Merge them with what is here, or replace everything here?</p><div class="foot"><button class="btn danger" id="rep">Replace</button><button class="btn primary" id="mer">Merge</button></div>`);
   $('#rep').onclick = () => done(replaceWith(d)); $('#mer').onclick = () => done(mergeStates(state, d));
@@ -874,7 +1266,7 @@ $('#fileIn').onchange = async e => {
 
 /* merge two states: union by id, newest updatedAt wins, tombstones removed.
    Every device must reach the same result from the same inputs, so ties are broken by content. */
-const LISTS = ['projects', 'expenses', 'accounts', 'goals', 'budgets'];
+const LISTS = ['projects', 'expenses', 'accounts', 'goals', 'budgets', 'categories'];
 function mergeStates(a, b) {
   a = shape(a); b = shape(b);
   const deleted = [...new Set([...a.deleted, ...b.deleted])].sort().slice(-5000), del = new Set(deleted), at = i => i.updatedAt || i.createdAt || 0;
@@ -928,7 +1320,7 @@ const cloud = {
   onUser(u) {
     this.user = u; this.unsub?.(); this.unsub = null;
     if (!u) { this.status('Sign in to sync'); render(); return; }
-    this.status('Syncing…');
+    this.status('Syncing…'); photos.sync();
     this.unsub = this.fb.fs.onSnapshot(this.ref(), snap => {
       const remote = this.read(snap);
       this.take(remote);
@@ -974,7 +1366,7 @@ const cloud = {
   }
 };
 dlg.addEventListener('close', () => { if (cloud.held) { cloud.held = false; cloud.push(true); } });
-addEventListener('online', () => cloud.fb ? cloud.push(true) : cloud.init());
+addEventListener('online', () => { if (cloud.fb) { cloud.push(true); photos.sync(); } else cloud.init(); });
 
 addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
 applyTheme(ls.get(THEME_KEY) || '', false);
